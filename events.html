@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acara Komunitas - Komunitas Digital</title>
+    <meta name="description" content="Ikuti berbagai acara menarik dari Komunitas Digital - workshop, seminar, dan meetup">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>">
+    <style>
+        .events-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+            margin-top: 80px;
+            text-align: center;
+        }
+        
+        .calendar-container {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .calendar-nav {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .calendar-nav button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .calendar-nav button:hover {
+            background: #5a67d8;
+        }
+        
+        .calendar-month {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            background: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .calendar-day {
+            background: white;
+            padding: 15px 10px;
+            text-align: center;
+            min-height: 80px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .calendar-day:hover {
+            background: #f8f9fa;
+        }
+        
+        .calendar-day.header {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+            min-height: 40px;
+            padding: 10px;
+        }
+        
+        .calendar-day.other-month {
+            color: #ccc;
+            background: #f8f9fa;
+        }
+        
+        .calendar-day.has-event {
+            background: #e8f2ff;
+            border: 2px solid #667eea;
+        }
+        
+        .event-indicator {
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: #667eea;
+            border-radius: 50%;
+        }
+        
+        .event-filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .events-grid {
+            display: grid;
+            gap: 2rem;
+        }
+        
+        .event-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .event-image {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+        
+        .event-content {
+            padding: 2rem;
+        }
+        
+        .event-date {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .event-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .event-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+            flex-wrap: wrap;
+        }
+        
+        .event-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .event-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .rsvp-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .rsvp-btn:hover {
+            background: #219a52;
+            transform: translateY(-2px);
+        }
+        
+        .rsvp-btn.cancelled {
+            background: #e74c3c;
+        }
+        
+        .rsvp-btn.cancelled:hover {
+            background: #c0392b;
+        }
+        
+        .event-attendees {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+        }
+        
+        .event-type {
+            background: #f8f9fa;
+            color: #667eea;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .upcoming-events {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .upcoming-event {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+        
+        .upcoming-event:last-child {
+            border-bottom: none;
+        }
+        
+        .upcoming-date {
+            background: #667eea;
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 60px;
+        }
+        
+        .upcoming-date .day {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .upcoming-date .month {
+            font-size: 0.8rem;
+        }
+        
+        .upcoming-info {
+            flex: 1;
+        }
+        
+        .upcoming-info h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .upcoming-info p {
+            color: #666;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+        
+        .past-events {
+            margin-top: 3rem;
+        }
+        
+        .past-event {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .past-event .event-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .past-event .event-meta {
+            margin-bottom: 1rem;
+        }
+        
+        .past-event .event-stats {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            .calendar-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .calendar-grid {
+                font-size: 0.9rem;
+            }
+            
+            .calendar-day {
+                min-height: 60px;
+                padding: 10px 5px;
+            }
+            
+            .event-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .event-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header dan Navigation -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">🌐 Komunitas Digital</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="about.html">Tentang Kami</a></li>
+                <li><a href="forum.html">Forum</a></li>
+                <li><a href="events.html">Acara</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="gallery.html">Galeri</a></li>
+                <li><a href="membership.html">Keanggotaan</a></li>
+                <li><a href="resources.html">Sumber Daya</a></li>
+                <li><a href="contact.html">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Events Header -->
+    <section class="events-header">
+        <div class="container">
+            <h1>📅 Acara Komunitas</h1>
+            <p>Ikuti berbagai acara menarik untuk mengembangkan skill dan memperluas network</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <section class="section">
+            <div class="container">
+                <!-- Calendar -->
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <h2>📆 Kalender Acara</h2>
+                        <div class="calendar-nav">
+                            <button onclick="previousMonth()">‹ Sebelumnya</button>
+                            <div class="calendar-month" id="currentMonth">Februari 2024</div>
+                            <button onclick="nextMonth()">Selanjutnya ›</button>
+                        </div>
+                    </div>
+                    
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- Calendar will be generated by JavaScript -->
+                        <div class="calendar-day header">Min</div>
+                        <div class="calendar-day header">Sen</div>
+                        <div class="calendar-day header">Sel</div>
+                        <div class="calendar-day header">Rab</div>
+                        <div class="calendar-day header">Kam</div>
+                        <div class="calendar-day header">Jum</div>
+                        <div class="calendar-day header">Sab</div>
+                        
+                        <!-- Example calendar days -->
+                        <div class="calendar-day other-month">28</div>
+                        <div class="calendar-day other-month">29</div>
+                        <div class="calendar-day other-month">30</div>
+                        <div class="calendar-day other-month">31</div>
+                        <div class="calendar-day">1</div>
+                        <div class="calendar-day">2</div>
+                        <div class="calendar-day">3</div>
+                        <div class="calendar-day">4</div>
+                        <div class="calendar-day">5</div>
+                        <div class="calendar-day">6</div>
+                        <div class="calendar-day">7</div>
+                        <div class="calendar-day">8</div>
+                        <div class="calendar-day">9</div>
+                        <div class="calendar-day">10</div>
+                        <div class="calendar-day">11</div>
+                        <div class="calendar-day">12</div>
+                        <div class="calendar-day">13</div>
+                        <div class="calendar-day">14</div>
+                        <div class="calendar-day has-event">15<div class="event-indicator"></div></div>
+                        <div class="calendar-day">16</div>
+                        <div class="calendar-day">17</div>
+                        <div class="calendar-day">18</div>
+                        <div class="calendar-day">19</div>
+                        <div class="calendar-day">20</div>
+                        <div class="calendar-day">21</div>
+                        <div class="calendar-day has-event">22<div class="event-indicator"></div></div>
+                        <div class="calendar-day">23</div>
+                        <div class="calendar-day">24</div>
+                        <div class="calendar-day">25</div>
+                        <div class="calendar-day">26</div>
+                        <div class="calendar-day">27</div>
+                        <div class="calendar-day has-event">28<div class="event-indicator"></div></div>
+                        <div class="calendar-day">29</div>
+                        <div class="calendar-day other-month">1</div>
+                        <div class="calendar-day other-month">2</div>
+                        <div class="calendar-day other-month">3</div>
+                        <div class="calendar-day other-month">4</div>
+                        <div class="calendar-day other-month">5</div>
+                        <div class="calendar-day other-month">6</div>
+                        <div class="calendar-day other-month">7</div>
+                        <div class="calendar-day other-month">8</div>
+                        <div class="calendar-day other-month">9</div>
+                    </div>
+                </div>
+
+                <!-- Event Filters -->
+                <div class="event-filters">
+                    <button class="filter-btn active" data-filter="all">📋 Semua Acara</button>
+                    <button class="filter-btn" data-filter="workshop">🛠️ Workshop</button>
+                    <button class="filter-btn" data-filter="seminar">🎓 Seminar</button>
+                    <button class="filter-btn" data-filter="meetup">🤝 Meetup</button>
+                    <button class="filter-btn" data-filter="webinar">💻 Webinar</button>
+                </div>
+
+                <!-- Upcoming Events -->
+                <h2 class="section-title">🔥 Acara Mendatang</h2>
+                <div class="events-grid">
+                    <!-- Featured Event -->
+                    <div class="event-card" data-category="workshop">
+                        <div class="event-image">🛠️</div>
+                        <div class="event-content">
+                            <div class="event-date">
+                                <span>📅</span>
+                                <span>15 Februari 2024, 14:00 - 17:00 WIB</span>
+                            </div>
+                            <div class="event-title">Workshop: Modern Web Development dengan React & Next.js</div>
+                            <div class="event-meta">
+                                <span>📍 Jakarta Convention Center</span>
+                                <span>👥 50 peserta</span>
+                                <span class="event-type">Workshop</span>
+                            </div>
+                            <div class="event-description">
+                                Workshop intensif tentang pengembangan web modern menggunakan React dan Next.js. Peserta akan belajar dari dasar hingga deployment aplikasi web yang scalable dan performant.
+                            </div>
+                            <div class="event-actions">
+                                <button class="rsvp-btn" data-event-id="1">RSVP Sekarang</button>
+                                <div class="event-attendees">
+                                    <span>👥</span>
+                                    <span>32/50 peserta terdaftar</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="event-card" data-category="seminar">
+                        <div class="event-image">🎓</div>
+                        <div class="event-content">
+                            <div class="event-date">
+                                <span>📅</span>
+                                <span>22 Februari 2024, 19:00 - 21:00 WIB</span>
+                            </div>
+                            <div class="event-title">Seminar: AI & Machine Learning in 2024</div>
+                            <div class="event-meta">
+                                <span>💻 Online via Zoom</span>
+                                <span>👥 200 peserta</span>
+                                <span class="event-type">Seminar</span>
+                            </div>
+                            <div class="event-description">
+                                Seminar online tentang tren terbaru AI dan Machine Learning di tahun 2024. Pembicara expert dari industri akan berbagi insight dan prediksi masa depan teknologi AI.
+                            </div>
+                            <div class="event-actions">
+                                <button class="rsvp-btn" data-event-id="2">RSVP Sekarang</button>
+                                <div class="event-attendees">
+                                    <span>👥</span>
+                                    <span>156/200 peserta terdaftar</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="event-card" data-category="meetup">
+                        <div class="event-image">🤝</div>
+                        <div class="event-content">
+                            <div class="event-date">
+                                <span>📅</span>
+                                <span>28 Februari 2024, 18:30 - 21:00 WIB</span>
+                            </div>
+                            <div class="event-title">Monthly Tech Meetup: Networking & Knowledge Sharing</div>
+                            <div class="event-meta">
+                                <span>📍 Coworking Space Sudirman</span>
+                                <span>👥 80 peserta</span>
+                                <span class="event-type">Meetup</span>
+                            </div>
+                            <div class="event-description">
+                                Meetup bulanan untuk networking dan berbagi pengetahuan antar profesional teknologi. Acara santai dengan presentasi singkat dan sesi networking.
+                            </div>
+                            <div class="event-actions">
+                                <button class="rsvp-btn" data-event-id="3">RSVP Sekarang</button>
+                                <div class="event-attendees">
+                                    <span>👥</span>
+                                    <span>45/80 peserta terdaftar</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Upcoming Events Sidebar -->
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 3rem; margin-top: 3rem;">
+                    <div>
+                        <h3>📋 Semua Acara Mendatang</h3>
+                        <div class="events-grid">
+                            <div class="event-card" data-category="webinar">
+                                <div class="event-content" style="padding: 1.5rem;">
+                                    <div class="event-date">
+                                        <span>📅</span>
+                                        <span>5 Maret 2024, 20:00 WIB</span>
+                                    </div>
+                                    <div class="event-title" style="font-size: 1.2rem;">Webinar: Cybersecurity Best Practices</div>
+                                    <div class="event-meta">
+                                        <span>💻 Online</span>
+                                        <span class="event-type">Webinar</span>
+                                    </div>
+                                    <div class="event-actions">
+                                        <button class="rsvp-btn" data-event-id="4">RSVP</button>
+                                        <div class="event-attendees">
+                                            <span>👥 89/150</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="event-card" data-category="workshop">
+                                <div class="event-content" style="padding: 1.5rem;">
+                                    <div class="event-date">
+                                        <span>📅</span>
+                                        <span>12 Maret 2024, 09:00 WIB</span>
+                                    </div>
+                                    <div class="event-title" style="font-size: 1.2rem;">Workshop: Mobile App Development</div>
+                                    <div class="event-meta">
+                                        <span>📍 Bandung Tech Hub</span>
+                                        <span class="event-type">Workshop</span>
+                                    </div>
+                                    <div class="event-actions">
+                                        <button class="rsvp-btn" data-event-id="5">RSVP</button>
+                                        <div class="event-attendees">
+                                            <span>👥 23/40</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="upcoming-events">
+                        <h3>⏰ Acara Terdekat</h3>
+                        <div class="upcoming-event">
+                            <div class="upcoming-date">
+                                <div class="day">15</div>
+                                <div class="month">FEB</div>
+                            </div>
+                            <div class="upcoming-info">
+                                <h4>React Workshop</h4>
+                                <p>14:00 WIB • Jakarta</p>
+                            </div>
+                        </div>
+                        
+                        <div class="upcoming-event">
+                            <div class="upcoming-date">
+                                <div class="day">22</div>
+                                <div class="month">FEB</div>
+                            </div>
+                            <div class="upcoming-info">
+                                <h4>AI Seminar</h4>
+                                <p>19:00 WIB • Online</p>
+                            </div>
+                        </div>
+                        
+                        <div class="upcoming-event">
+                            <div class="upcoming-date">
+                                <div class="day">28</div>
+                                <div class="month">FEB</div>
+                            </div>
+                            <div class="upcoming-info">
+                                <h4>Tech Meetup</h4>
+                                <p>18:30 WIB • Sudirman</p>
+                            </div>
+                        </div>
+                        
+                        <div class="upcoming-event">
+                            <div class="upcoming-date">
+                                <div class="day">05</div>
+                                <div class="month">MAR</div>
+                            </div>
+                            <div class="upcoming-info">
+                                <h4>Cybersecurity Webinar</h4>
+                                <p>20:00 WIB • Online</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Past Events -->
+                <div class="past-events">
+                    <h3>📚 Acara Sebelumnya</h3>
+                    <div class="past-event">
+                        <div class="event-title">Workshop: Introduction to Cloud Computing</div>
+                        <div class="event-meta">
+                            <span>📅 25 Januari 2024</span>
+                            <span>📍 Jakarta</span>
+                            <span class="event-type">Workshop</span>
+                        </div>
+                        <div class="event-stats">
+                            <span>👥 45 peserta hadir</span>
+                            <span>⭐ Rating 4.8/5</span>
+                            <span>📸 25 foto</span>
+                        </div>
+                    </div>
+                    
+                    <div class="past-event">
+                        <div class="event-title">Seminar: Digital Transformation in Business</div>
+                        <div class="event-meta">
+                            <span>📅 18 Januari 2024</span>
+                            <span>💻 Online</span>
+                            <span class="event-type">Seminar</span>
+                        </div>
+                        <div class="event-stats">
+                            <span>👥 180 peserta hadir</span>
+                            <span>⭐ Rating 4.6/5</span>
+                            <span>🎥 Recording tersedia</span>
+                        </div>
+                    </div>
+                    
+                    <div class="past-event">
+                        <div class="event-title">New Year Tech Meetup 2024</div>
+                        <div class="event-meta">
+                            <span>📅 10 Januari 2024</span>
+                            <span>📍 Surabaya</span>
+                            <span class="event-type">Meetup</span>
+                        </div>
+                        <div class="event-stats">
+                            <span>👥 65 peserta hadir</span>
+                            <span>⭐ Rating 4.9/5</span>
+                            <span>📸 40 foto</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Komunitas Digital</h3>
+                    <p>Membangun koneksi dan berbagi pengetahuan dalam dunia digital.</p>
+                    <div style="margin-top: 1rem;">
+                        <a href="#" style="margin-right: 1rem;">📘 Facebook</a>
+                        <a href="#" style="margin-right: 1rem;">🐦 Twitter</a>
+                        <a href="#">📷 Instagram</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Navigasi</h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <a href="about.html">Tentang Kami</a>
+                        <a href="forum.html">Forum</a>
+                        <a href="events.html">Acara</a>
+                        <a href="blog.html">Blog</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Bantuan</h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <a href="contact.html">Kontak</a>
+                        <a href="resources.html">Sumber Daya</a>
+                        <a href="membership.html">Keanggotaan</a>
+                        <a href="#">FAQ</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <p>📧 info@komunitasdigital.com</p>
+                    <p>📱 +62 812-3456-7890</p>
+                    <p>📍 Jakarta, Indonesia</p>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid #555; padding-top: 2rem; margin-top: 2rem; text-align: center;">
+                <p>&copy; 2024 Komunitas Digital. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Calendar navigation functions
+        function previousMonth() {
+            // Implementation for previous month
+            console.log('Previous month clicked');
+        }
+        
+        function nextMonth() {
+            // Implementation for next month
+            console.log('Next month clicked');
+        }
+        
+        // Event filter functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const eventCards = document.querySelectorAll('.event-card');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    // Add active class to clicked button
+                    btn.classList.add('active');
+                    
+                    const filter = btn.dataset.filter;
+                    
+                    // Filter events
+                    eventCards.forEach(card => {
+                        if (filter === 'all' || card.dataset.category === filter) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

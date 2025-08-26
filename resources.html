@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sumber Daya - Komunitas Digital</title>
+    <meta name="description" content="Akses berbagai sumber daya edukasi, panduan, dan materi pembelajaran untuk mengembangkan kemampuan digital">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>">
+    <style>
+        .resources-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+            margin-top: 80px;
+            text-align: center;
+        }
+        
+        .search-section {
+            background: #f8f9fa;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #e1e5e9;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .search-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .search-button:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+        
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .filter-tab {
+            background: white;
+            border: 2px solid #e1e5e9;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .filter-tab.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .filter-tab:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .resource-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .resource-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .resource-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .resource-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .resource-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: #888;
+        }
+        
+        .resource-type {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .resource-difficulty {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .difficulty-stars {
+            color: #ffc107;
+        }
+        
+        .resource-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .resource-button {
+            flex: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            display: inline-block;
+        }
+        
+        .primary-button {
+            background: #667eea;
+            color: white;
+        }
+        
+        .primary-button:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+        
+        .secondary-button {
+            background: #f8f9fa;
+            color: #333;
+            border: 1px solid #e1e5e9;
+        }
+        
+        .secondary-button:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+        
+        .featured-resources {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 4rem 0;
+            text-align: center;
+        }
+        
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .featured-item {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .featured-item:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-5px);
+        }
+        
+        .featured-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .featured-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .featured-description {
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+        
+        .featured-button {
+            background: white;
+            color: #667eea;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .featured-button:hover {
+            background: #f8f9fa;
+            transform: translateY(-2px);
+        }
+        
+        .learning-paths {
+            margin: 4rem 0;
+        }
+        
+        .path-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            border-left: 5px solid #667eea;
+        }
+        
+        .path-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .path-icon {
+            font-size: 2.5rem;
+        }
+        
+        .path-info h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .path-info p {
+            color: #666;
+            margin: 0;
+        }
+        
+        .path-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .path-step {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .path-step:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+        
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            font-weight: bold;
+        }
+        
+        .step-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .step-duration {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .download-section {
+            background: #f8f9fa;
+            padding: 3rem 0;
+            margin: 4rem 0;
+        }
+        
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .download-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .download-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .download-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+        
+        .download-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .download-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        .download-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: #888;
+        }
+        
+        .download-button {
+            background: #28a745;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .download-button:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+        
+        .tools-section {
+            margin: 4rem 0;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .tool-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        .tool-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .tool-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tool-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .tool-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .tool-link:hover {
+            text-decoration: underline;
+        }
+        
+        .newsletter-section {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            margin: 4rem 0;
+        }
+        
+        .newsletter-form {
+            max-width: 500px;
+            margin: 2rem auto 0;
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+        }
+        
+        .newsletter-button {
+            background: white;
+            color: #28a745;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .newsletter-button:hover {
+            background: #f8f9fa;
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .search-container {
+                flex-direction: column;
+            }
+            
+            .filter-tabs {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 1rem;
+            }
+            
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .path-steps {
+                grid-template-columns: 1fr;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header dan Navigation -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">🌐 Komunitas Digital</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="about.html">Tentang Kami</a></li>
+                <li><a href="forum.html">Forum</a></li>
+                <li><a href="events.html">Acara</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="gallery.html">Galeri</a></li>
+                <li><a href="membership.html">Keanggotaan</a></li>
+                <li><a href="contact.html">Kontak</a></li>
+                <li><a href="resources.html">Sumber Daya</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Resources Header -->
+    <section class="resources-header">
+        <div class="container">
+            <h1>📚 Sumber Daya</h1>
+            <p>Akses berbagai materi edukasi, panduan, dan tools untuk mengembangkan kemampuan digital Anda</p>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="🔍 Cari sumber daya, tutorial, atau tools..." id="resourceSearch">
+                <button class="search-button" onclick="searchResources()">Cari</button>
+            </div>
+            
+            <div class="filter-tabs">
+                <div class="filter-tab active" data-filter="all">📋 Semua</div>
+                <div class="filter-tab" data-filter="tutorial">🎓 Tutorial</div>
+                <div class="filter-tab" data-filter="guide">📖 Panduan</div>
+                <div class="filter-tab" data-filter="tool">🛠️ Tools</div>
+                <div class="filter-tab" data-filter="template">📄 Template</div>
+                <div class="filter-tab" data-filter="course">🎯 Kursus</div>
+                <div class="filter-tab" data-filter="ebook">📚 E-book</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Featured Resources -->
+        <section class="featured-resources">
+            <div class="container">
+                <h2>⭐ Sumber Daya Unggulan</h2>
+                <p>Koleksi terbaik yang paling banyak diakses dan direkomendasikan oleh komunitas</p>
+                
+                <div class="featured-grid">
+                    <div class="featured-item">
+                        <div class="featured-icon">🚀</div>
+                        <h3 class="featured-title">Panduan Memulai Karir Tech</h3>
+                        <p class="featured-description">Roadmap lengkap untuk memulai karir di bidang teknologi dari nol hingga mahir</p>
+                        <a href="#" class="featured-button">Akses Sekarang</a>
+                    </div>
+                    
+                    <div class="featured-item">
+                        <div class="featured-icon">💻</div>
+                        <h3 class="featured-title">Kursus Web Development</h3>
+                        <p class="featured-description">Belajar membuat website modern dengan HTML, CSS, JavaScript, dan framework terkini</p>
+                        <a href="#" class="featured-button">Mulai Belajar</a>
+                    </div>
+                    
+                    <div class="featured-item">
+                        <div class="featured-icon">📊</div>
+                        <h3 class="featured-title">Data Science Toolkit</h3>
+                        <p class="featured-description">Kumpulan tools dan library essential untuk analisis data dan machine learning</p>
+                        <a href="#" class="featured-button">Download</a>
+                    </div>
+                    
+                    <div class="featured-item">
+                        <div class="featured-icon">🎨</div>
+                        <h3 class="featured-title">UI/UX Design Resources</h3>
+                        <p class="featured-description">Template, mockup, dan panduan design untuk menciptakan user experience yang optimal</p>
+                        <a href="#" class="featured-button">Explore</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Learning Paths -->
+        <section class="learning-paths">
+            <div class="container">
+                <h2 class="section-title">🛤️ Jalur Pembelajaran</h2>
+                <p class="section-subtitle">Ikuti jalur pembelajaran terstruktur sesuai dengan minat dan tujuan karir Anda</p>
+                
+                <div class="path-card">
+                    <div class="path-header">
+                        <div class="path-icon">🌐</div>
+                        <div class="path-info">
+                            <h3>Full Stack Web Developer</h3>
+                            <p>Menjadi developer yang mampu menguasai frontend dan backend development</p>
+                        </div>
+                    </div>
+                    <div class="path-steps">
+                        <div class="path-step">
+                            <div class="step-number">1</div>
+                            <div class="step-title">HTML & CSS Basics</div>
+                            <div class="step-duration">2 minggu</div>
+                        </div>
+                        <div class="path-step">
+                            <div class="step-number">2</div>
+                            <div class="step-title">JavaScript Fundamentals</div>
+                            <div class="step-duration">3 minggu</div>
+                        </div>
+                        <div class="path-step">
+                            <div class="step-number">3</div>
+                            <div class="step-title">React.js Framework</div>
+                            <div class="step-duration">4 minggu</div>
+                        </div>
+                        <div class="path-step">
+                            <div class="step-number">4</div>
+                            <div class="step-title">Node.js & Express</div>
+                            <div class="step-duration">3 minggu</div>
+                        </div>
+                        <div class="path-step">
+                            <div class="step-number">5</div>
+                            <div class="step-title">Database & API</div>
+                            <div class="step-duration">2 minggu</div>
+                        </div>
+                        <div class="path-step">
+                            <div class="step-number">6</div>
+                            <div class="step-title">Final Project</div>
+                            <div class="step-duration">2 minggu</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="path-card">
+                    <div class="path-header">
+                        <div class="path-icon">📊</div>
+                        <div class="path-info">
+                            <h3>Data Scientist</h3>
+                            <p>Menguasai analisis data, machine learning, dan visualisasi data</p>
+                        </div>
+                    </div>
+                    <div class="path-steps">
+                        <div class="path-step">
+                            <div class="step-number">1</div>
+                            <div class="step-title">Python Programming</div>
+                            <div class="step-duration">3 minggu</div>
+                        </div>
+                        <div class="path-step">
+                            <div class="step-number">2</div>
+                            <div class="step-title">Statistics & Math</div>
+                            <div class="step-duration">2 minggu</div>
+                        </div>
+                        <div class="path-step">
+                            <div class="step-number">3</div>
+                            <div class="step-title">Data Analysis</div>
+                            <div class="step-duration">4 minggu</div>
+                        </div>
+                        <div class="path-step">
+                            <div class="step-number">4</div>
+                            <div class="step-title">Machine Learning</div>
+                            <div class="step-duration">5 minggu</div>
+                        </div>
+                        <div class="path-step">
+                            <div class="step-number">5</div>
+                            <div class="step-title">Data Visualization</div>
+                            <div class="step-duration">2 minggu</div>
+                        </div>
+                        <div class="path-step">
+                            <div class="step-number">6</div>
+                            <div class="step-title">Portfolio Project</div>
+                            <div class="step-duration">3 minggu</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="path-card">
+                    <div class="path-header">
+                        <div class="path-icon">🎨</div>
+                        <div class="path-info">
+                            <h3>UI/UX Designer</h3>
+                            <p>Merancang pengalaman pengguna yang intuitif dan menarik</p>
+                        </div>
+                    </div>
+                    <div class="path-steps">
+                        <div class="path-step">
+                            <div class="step-number">1</div>
+                            <div class="step-title">Design Principles</div>
+                            <div class="step-duration">2 minggu</div>
+                        </div>
+                        <div class="path-step">
+                            <div class="step-number">2</div>
+                            <div class="step-title">User Research</div>
+                            <div class="step-duration">3 minggu</div>
+                        </div>
+                        <div class="path-step">
+                            <div class="step-number">3</div>
+                            <div class="step-title">Wireframing</div>
+                            <div class="step-duration">2 minggu</div>
+                        </div>
+                        <div class="path-step">
+                            <div class="step-number">4</div>
+                            <div class="step-title">Prototyping</div>
+                            <div class="step-duration">3 minggu</div>
+                        </div>
+                        <div class="path-step">
+                            <div class="step-number">5</div>
+                            <div class="step-title">Visual Design</div>
+                            <div class="step-duration">4 minggu</div>
+                        </div>
+                        <div class="path-step">
+                            <div class="step-number">6</div>
+                            <div class="step-title">Portfolio Building</div>
+                            <div class="step-duration">2 minggu</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Grid -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">📋 Semua Sumber Daya</h2>
+                
+                <div class="resources-grid" id="resourcesGrid">
+                    <!-- Tutorial Resources -->
+                    <div class="resource-card" data-category="tutorial">
+                        <span class="resource-icon">🎓</span>
+                        <h3 class="resource-title">Tutorial JavaScript Modern</h3>
+                        <p class="resource-description">Pelajari ES6+, async/await, modules, dan fitur-fitur terbaru JavaScript dengan contoh praktis dan project nyata.</p>
+                        <div class="resource-meta">
+                            <span class="resource-type">Tutorial</span>
+                            <div class="resource-difficulty">
+                                <span>Tingkat:</span>
+                                <span class="difficulty-stars">⭐⭐⭐</span>
+                            </div>
+                        </div>
+                        <div class="resource-actions">
+                            <a href="#" class="resource-button primary-button">Mulai Belajar</a>
+                            <a href="#" class="resource-button secondary-button">Preview</a>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-card" data-category="guide">
+                        <span class="resource-icon">📖</span>
+                        <h3 class="resource-title">Panduan Git & GitHub</h3>
+                        <p class="resource-description">Menguasai version control dengan Git dan kolaborasi menggunakan GitHub untuk developer profesional.</p>
+                        <div class="resource-meta">
+                            <span class="resource-type">Panduan</span>
+                            <div class="resource-difficulty">
+                                <span>Tingkat:</span>
+                                <span class="difficulty-stars">⭐⭐</span>
+                            </div>
+                        </div>
+                        <div class="resource-actions">
+                            <a href="#" class="resource-button primary-button">Baca Panduan</a>
+                            <a href="#" class="resource-button secondary-button">Download PDF</a>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-card" data-category="course">
+                        <span class="resource-icon">🎯</span>
+                        <h3 class="resource-title">Kursus React.js Lengkap</h3>
+                        <p class="resource-description">Dari basic hingga advanced React.js, termasuk Hooks, Context API, Redux, dan deployment ke production.</p>
+                        <div class="resource-meta">
+                            <span class="resource-type">Kursus</span>
+                            <div class="resource-difficulty">
+                                <span>Tingkat:</span>
+                                <span class="difficulty-stars">⭐⭐⭐⭐</span>
+                            </div>
+                        </div>
+                        <div class="resource-actions">
+                            <a href="#" class="resource-button primary-button">Daftar Kursus</a>
+                            <a href="#" class="resource-button secondary-button">Info Detail</a>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-card" data-category="tool">
+                        <span class="resource-icon">🛠️</span>
+                        <h3 class="resource-title">VS Code Extensions Pack</h3>
+                        <p class="resource-description">Kumpulan ekstensi VS Code terbaik untuk meningkatkan produktivitas coding dan development workflow.</p>
+                        <div class="resource-meta">
+                            <span class="resource-type">Tools</span>
+                            <div class="resource-difficulty">
+                                <span>Tingkat:</span>
+                                <span class="difficulty-stars">⭐</span>
+                            </div>
+                        </div>
+                        <div class="resource-actions">
+                            <a href="#" class="resource-button primary-button">Install Pack</a>
+                            <a href="#" class="resource-button secondary-button">Lihat List</a>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-card" data-category="template">
+                        <span class="resource-icon">📄</span>
+                        <h3 class="resource-title">Template Website Portfolio</h3>
+                        <p class="resource-description">Template responsive dan modern untuk membuat portfolio developer yang menarik dan profesional.</p>
+                        <div class="resource-meta">
+                            <span class="resource-type">Template</span>
+                            <div class="resource-difficulty">
+                                <span>Tingkat:</span>
+                                <span class="difficulty-stars">⭐⭐</span>
+                            </div>
+                        </div>
+                        <div class="resource-actions">
+                            <a href="#" class="resource-button primary-button">Download</a>
+                            <a href="#" class="resource-button secondary-button">Live Demo</a>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-card" data-category="ebook">
+                        <span class="resource-icon">📚</span>
+                        <h3 class="resource-title">E-book: Clean Code Practices</h3>
+                        <p class="resource-description">Panduan menulis kode yang bersih, maintainable, dan mudah dipahami oleh tim developer lainnya.</p>
+                        <div class="resource-meta">
+                            <span class="resource-type">E-book</span>
+                            <div class="resource-difficulty">
+                                <span>Tingkat:</span>
+                                <span class="difficulty-stars">⭐⭐⭐</span>
+                            </div>
+                        </div>
+                        <div class="resource-actions">
+                            <a href="#" class="resource-button primary-button">Download</a>
+                            <a href="#" class="resource-button secondary-button">Preview</a>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-card" data-category="tutorial">
+                        <span class="resource-icon">🎓</span>
+                        <h3 class="resource-title">Tutorial Python untuk Data Science</h3>
+                        <p class="resource-description">Belajar Python dari dasar hingga implementasi untuk analisis data menggunakan Pandas, NumPy, dan Matplotlib.</p>
+                        <div class="resource-meta">
+                            <span class="resource-type">Tutorial</span>
+                            <div class="resource-difficulty">
+                                <span>Tingkat:</span>
+                                <span class="difficulty-stars">⭐⭐⭐</span>
+                            </div>
+                        </div>
+                        <div class="resource-actions">
+                            <a href="#" class="resource-button primary-button">Mulai Belajar</a>
+                            <a href="#" class="resource-button secondary-button">Jupyter Notebook</a>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-card" data-category="guide">
+                        <span class="resource-icon">📖</span>
+                        <h3 class="resource-title">Panduan DevOps untuk Pemula</h3>
+                        <p class="resource-description">Memahami konsep DevOps, CI/CD, containerization dengan Docker, dan deployment automation.</p>
+                        <div class="resource-meta">
+                            <span class="resource-type">Panduan</span>
+                            <div class="resource-difficulty">
+                                <span>Tingkat:</span>
+                                <span class="difficulty-stars">⭐⭐⭐⭐</span>
+                            </div>
+                        </div>
+                        <div class="resource-actions">
+                            <a href="#" class="resource-button primary-button">Baca Panduan</a>
+                            <a href="#" class="resource-button secondary-button">Download</a>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-card" data-category="tool">
+                        <span class="resource-icon">🛠️</span>
+                        <h3 class="resource-title">API Testing Tools Collection</h3>
+                        <p class="resource-description">Kumpulan tools untuk testing API seperti Postman, Insomnia, dan automated testing dengan Newman.</p>
+                        <div class="resource-meta">
+                            <span class="resource-type">Tools</span>
+                            <div class="resource-difficulty">
+                                <span>Tingkat:</span>
+                                <span class="difficulty-stars">⭐⭐</span>
+                            </div>
+                        </div>
+                        <div class="resource-actions">
+                            <a href="#" class="resource-button primary-button">Download Tools</a>
+                            <a href="#" class="resource-button secondary-button">Tutorial</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Download Section -->
+        <section class="download-section">
+            <div class="container">
+                <h2 class="section-title">📥 Download Gratis</h2>
+                <p class="section-subtitle">Akses berbagai resource premium secara gratis untuk anggota komunitas</p>
+                
+                <div class="download-grid">
+                    <div class="download-card">
+                        <div class="download-icon">📋</div>
+                        <h3 class="download-title">Cheat Sheet Collection</h3>
+                        <p class="download-description">Kumpulan cheat sheet untuk berbagai bahasa pemrograman dan framework populer</p>
+                        <div class="download-stats">
+                            <span>📄 50+ Sheets</span>
+                            <span>⬇️ 15K Downloads</span>
+                            <span>⭐ 4.9/5</span>
+                        </div>
+                        <a href="#" class="download-button">📥 Download ZIP</a>
+                    </div>
+                    
+                    <div class="download-card">
+                        <div class="download-icon">🎨</div>
+                        <h3 class="download-title">UI Kit & Icons</h3>
+                        <p class="download-description">Set lengkap UI components, icons, dan design assets untuk project Anda</p>
+                        <div class="download-stats">
+                            <span>🎨 500+ Assets</span>
+                            <span>⬇️ 8K Downloads</span>
+                            <span>⭐ 4.8/5</span>
+                        </div>
+                        <a href="#" class="download-button">📥 Download Kit</a>
+                    </div>
+                    
+                    <div class="download-card">
+                        <div class="download-icon">📊</div>
+                        <h3 class="download-title">Data Science Datasets</h3>
+                        <p class="download-description">Koleksi dataset berkualitas untuk latihan machine learning dan analisis data</p>
+                        <div class="download-stats">
+                            <span>📊 100+ Datasets</span>
+                            <span>⬇️ 12K Downloads</span>
+                            <span>⭐ 4.7/5</span>
+                        </div>
+                        <a href="#" class="download-button">📥 Download Data</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tools Section -->
+        <section class="tools-section">
+            <div class="container">
+                <h2 class="section-title">🛠️ Tools & Utilities</h2>
+                <p class="section-subtitle">Koleksi tools online yang berguna untuk development dan productivity</p>
+                
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <div class="tool-icon">🎨</div>
+                        <h3 class="tool-name">Color Palette Generator</h3>
+                        <p class="tool-description">Generate palet warna yang harmonis untuk design project</p>
+                        <a href="#" class="tool-link">Buka Tool →</a>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">📐</div>
+                        <h3 class="tool-name">CSS Grid Generator</h3>
+                        <p class="tool-description">Visual tool untuk membuat CSS Grid layout dengan mudah</p>
+                        <a href="#" class="tool-link">Buka Tool →</a>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">🔧</div>
+                        <h3 class="tool-name">JSON Formatter</h3>
+                        <p class="tool-description">Format dan validate JSON data dengan syntax highlighting</p>
+                        <a href="#" class="tool-link">Buka Tool →</a>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">📱</div>
+                        <h3 class="tool-name">Responsive Tester</h3>
+                        <p class="tool-description">Test website responsiveness di berbagai ukuran device</p>
+                        <a href="#" class="tool-link">Buka Tool →</a>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">🔐</div>
+                        <h3 class="tool-name">Password Generator</h3>
+                        <p class="tool-description">Generate password yang kuat dan aman untuk akun Anda</p>
+                        <a href="#" class="tool-link">Buka Tool →</a>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">📊</div>
+                        <h3 class="tool-name">Chart Builder</h3>
+                        <p class="tool-description">Buat chart dan grafik interaktif untuk presentasi data</p>
+                        <a href="#" class="tool-link">Buka Tool →</a>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">🖼️</div>
+                        <h3 class="tool-name">Image Optimizer</h3>
+                        <p class="tool-description">Kompres dan optimize gambar untuk web performance</p>
+                        <a href="#" class="tool-link">Buka Tool →</a>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">📝</div>
+                        <h3 class="tool-name">Markdown Editor</h3>
+                        <p class="tool-description">Editor markdown dengan live preview dan export options</p>
+                        <a href="#" class="tool-link">Buka Tool →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter-section">
+            <div class="container">
+                <h2>📧 Newsletter Sumber Daya</h2>
+                <p>Dapatkan update terbaru tentang resource baru, tutorial, dan tools langsung di inbox Anda</p>
+                
+                <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" class="newsletter-input" placeholder="Masukkan email Anda" required>
+                    <button type="submit" class="newsletter-button">Berlangganan</button>
+                </form>
+                
+                <p style="margin-top: 1rem; opacity: 0.9; font-size: 0.9rem;">
+                    ✅ Update mingguan • 🚫 No spam • 📧 Unsubscribe kapan saja
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Komunitas Digital</h3>
+                    <p>Membangun koneksi dan berbagi pengetahuan dalam dunia digital.</p>
+                    <div style="margin-top: 1rem;">
+                        <a href="#" style="margin-right: 1rem;">📘 Facebook</a>
+                        <a href="#" style="margin-right: 1rem;">🐦 Twitter</a>
+                        <a href="#">📷 Instagram</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Navigasi</h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <a href="about.html">Tentang Kami</a>
+                        <a href="forum.html">Forum</a>
+                        <a href="events.html">Acara</a>
+                        <a href="blog.html">Blog</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Bantuan</h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <a href="membership.html">Keanggotaan</a>
+                        <a href="gallery.html">Galeri</a>
+                        <a href="contact.html">Kontak</a>
+                        <a href="#">FAQ</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <p>📧 info@komunitasdigital.com</p>
+                    <p>📱 +62 812-3456-7890</p>
+                    <p>📍 Jakarta, Indonesia</p>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid #555; padding-top: 2rem; margin-top: 2rem; text-align: center;">
+                <p>&copy; 2024 Komunitas Digital. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Filter functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterTabs = document.querySelectorAll('.filter-tab');
+            const resourceCards = document.querySelectorAll('.resource-card');
+            
+            filterTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class from all tabs
+                    filterTabs.forEach(t => t.classList.remove('active'));
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                    
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // Filter resources
+                    resourceCards.forEach(card => {
+                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                            card.style.display = 'block';
+                            card.style.animation = 'fadeIn 0.3s ease';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+        
+        // Search functionality
+        function searchResources() {
+            const searchTerm = document.getElementById('resourceSearch').value.toLowerCase();
+            const resourceCards = document.querySelectorAll('.resource-card');
+            let foundResults = 0;
+            
+            resourceCards.forEach(card => {
+                const title = card.querySelector('.resource-title').textContent.toLowerCase();
+                const description = card.querySelector('.resource-description').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    card.style.display = 'block';
+                    card.style.animation = 'fadeIn 0.3s ease';
+                    foundResults++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // Show search results message
+            if (searchTerm) {
+                showSearchResults(foundResults, searchTerm);
+            }
+        }
+        
+        // Show search results
+        function showSearchResults(count, term) {
+            // Remove existing search message
+            const existingMessage = document.querySelector('.search-results-message');
+            if (existingMessage) {
+                existingMessage.remove();
+            }
+            
+            // Create new search message
+            const message = document.createElement('div');
+            message.className = 'search-results-message';
+            message.style.cssText = `
+                background: #e3f2fd;
+                border: 1px solid #2196f3;
+                border-radius: 10px;
+                padding: 1rem;
+                margin: 2rem 0;
+                text-align: center;
+                color: #1976d2;
+            `;
+            message.innerHTML = `
+                🔍 Ditemukan <strong>${count}</strong> hasil untuk "<strong>${term}</strong>"
+                <button onclick="clearSearch()" style="margin-left: 1rem; background: #2196f3; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer;">Clear</button>
+            `;
+            
+            const resourcesGrid = document.getElementById('resourcesGrid');
+            resourcesGrid.parentNode.insertBefore(message, resourcesGrid);
+        }
+        
+        // Clear search
+        function clearSearch() {
+            document.getElementById('resourceSearch').value = '';
+            const resourceCards = document.querySelectorAll('.resource-card');
+            resourceCards.forEach(card => {
+                card.style.display = 'block';
+            });
+            
+            const message = document.querySelector('.search-results-message');
+            if (message) {
+                message.remove();
+            }
+            
+            // Reset filter to 'all'
+            document.querySelector('.filter-tab[data-filter="all"]').click();
+        }
+        
+        // Enter key search
+        document.getElementById('resourceSearch').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchResources();
+            }
+        });
+        
+        // Newsletter subscription
+        function subscribeNewsletter(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('.newsletter-input').value;
+            
+            // Simulate subscription
+            const button = event.target.querySelector('.newsletter-button');
+            button.disabled = true;
+            button.textContent = 'Berlangganan...';
+            
+            setTimeout(() => {
+                alert(`Terima kasih! Email ${email} telah berhasil berlangganan newsletter Sumber Daya Komunitas Digital.`);
+                event.target.reset();
+                button.disabled = false;
+                button.textContent = 'Berlangganan';
+                
+                // Show success message
+                showSubscriptionSuccess();
+            }, 2000);
+        }
+        
+        // Show subscription success
+        function showSubscriptionSuccess() {
+            const successDiv = document.createElement('div');
+            successDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #28a745;
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+                z-index: 1000;
+                animation: slideIn 0.3s ease;
+            `;
+            successDiv.innerHTML = '✅ Berhasil berlangganan newsletter!';
+            
+            document.body.appendChild(successDiv);
+            
+            setTimeout(() => {
+                successDiv.remove();
+            }, 5000);
+        }
+        
+        // Add fade in animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Learning path step interaction
+        document.querySelectorAll('.path-step').forEach(step => {
+            step.addEventListener('click', function() {
+                const stepTitle = this.querySelector('.step-title').textContent;
+                alert(`Memulai: ${stepTitle}\n\nAnda akan diarahkan ke materi pembelajaran untuk topik ini.`);
+            });
+        });
+        
+        // Resource card interactions
+        document.querySelectorAll('.resource-card').forEach(card => {
+            const primaryButton = card.querySelector('.primary-button');
+            const secondaryButton = card.querySelector('.secondary-button');
+            
+            primaryButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                const title = card.querySelector('.resource-title').textContent;
+                alert(`Mengakses: ${title}\n\nAnda akan diarahkan ke halaman resource ini.`);
+            });
+            
+            secondaryButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                const title = card.querySelector('.resource-title').textContent;
+                const action = this.textContent;
+                alert(`${action}: ${title}\n\nFitur ini akan segera tersedia.`);
+            });
+        });
+    </script>
+</body>
+</html>

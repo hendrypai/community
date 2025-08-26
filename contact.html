@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak - Komunitas Digital</title>
+    <meta name="description" content="Hubungi Komunitas Digital untuk pertanyaan, saran, atau kerjasama">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>">
+    <style>
+        .contact-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+            margin-top: 80px;
+            text-align: center;
+        }
+        
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin: 4rem 0;
+        }
+        
+        .contact-form {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .info-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .info-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .info-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .info-details {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .info-details a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .info-details a:hover {
+            text-decoration: underline;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1rem;
+            background: white;
+            cursor: pointer;
+        }
+        
+        .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1rem;
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .submit-button:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+        
+        .submit-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .map-section {
+            background: #f8f9fa;
+            padding: 4rem 0;
+            margin: 4rem 0;
+        }
+        
+        .map-container {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .map-placeholder {
+            height: 400px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            margin-bottom: 2rem;
+        }
+        
+        .office-hours {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+        
+        .hours-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .hours-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .hours-item:last-child {
+            border-bottom: none;
+        }
+        
+        .day {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .time {
+            color: #666;
+        }
+        
+        .time.closed {
+            color: #dc3545;
+        }
+        
+        .social-media {
+            margin: 4rem 0;
+        }
+        
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .social-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .social-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .social-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .social-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .social-handle {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+        
+        .social-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .social-button {
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .social-button:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+        
+        .faq-section {
+            margin: 4rem 0;
+        }
+        
+        .faq-item {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            background: #e9ecef;
+        }
+        
+        .faq-question.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-answer.active {
+            padding: 1.5rem;
+            max-height: 200px;
+        }
+        
+        .faq-toggle {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-question.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+        
+        .emergency-contact {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .emergency-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .emergency-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .emergency-info {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .emergency-button {
+            background: white;
+            color: #ff6b6b;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .emergency-button:hover {
+            background: #f8f9fa;
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .contact-form {
+                padding: 2rem;
+            }
+            
+            .hours-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .social-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .map-placeholder {
+                height: 250px;
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header dan Navigation -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">🌐 Komunitas Digital</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="about.html">Tentang Kami</a></li>
+                <li><a href="forum.html">Forum</a></li>
+                <li><a href="events.html">Acara</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="gallery.html">Galeri</a></li>
+                <li><a href="membership.html">Keanggotaan</a></li>
+                <li><a href="resources.html">Sumber Daya</a></li>
+                <li><a href="contact.html">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Contact Header -->
+    <section class="contact-header">
+        <div class="container">
+            <h1>📞 Hubungi Kami</h1>
+            <p>Kami siap membantu Anda! Jangan ragu untuk menghubungi tim Komunitas Digital</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Contact Form and Info -->
+        <section class="section">
+            <div class="container">
+                <div class="contact-content">
+                    <!-- Contact Form -->
+                    <div class="contact-form">
+                        <h2>💬 Kirim Pesan</h2>
+                        <p style="color: #666; margin-bottom: 2rem;">Isi formulir di bawah ini dan kami akan merespons dalam 24 jam</p>
+                        
+                        <form id="contactForm" onsubmit="submitContactForm(event)">
+                            <div class="form-group">
+                                <label for="name" class="form-label">Nama Lengkap *</label>
+                                <input type="text" id="name" name="name" class="form-input" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email *</label>
+                                <input type="email" id="email" name="email" class="form-input" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone" class="form-label">Nomor Telepon</label>
+                                <input type="tel" id="phone" name="phone" class="form-input">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="subject" class="form-label">Subjek *</label>
+                                <select id="subject" name="subject" class="form-select" required>
+                                    <option value="">Pilih Subjek</option>
+                                    <option value="general">Pertanyaan Umum</option>
+                                    <option value="membership">Keanggotaan</option>
+                                    <option value="events">Acara & Workshop</option>
+                                    <option value="partnership">Kerjasama & Partnership</option>
+                                    <option value="technical">Bantuan Teknis</option>
+                                    <option value="feedback">Saran & Masukan</option>
+                                    <option value="complaint">Keluhan</option>
+                                    <option value="other">Lainnya</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="priority" class="form-label">Prioritas</label>
+                                <select id="priority" name="priority" class="form-select">
+                                    <option value="normal">Normal</option>
+                                    <option value="high">Tinggi</option>
+                                    <option value="urgent">Mendesak</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message" class="form-label">Pesan *</label>
+                                <textarea id="message" name="message" class="form-textarea" placeholder="Tuliskan pesan Anda di sini..." required></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem;">
+                                    <input type="checkbox" id="newsletter" name="newsletter">
+                                    Saya ingin menerima newsletter dan update terbaru
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="submit-button">📤 Kirim Pesan</button>
+                        </form>
+                    </div>
+                    
+                    <!-- Contact Info -->
+                    <div class="contact-info">
+                        <div class="info-card">
+                            <span class="info-icon">📧</span>
+                            <h3 class="info-title">Email</h3>
+                            <div class="info-details">
+                                <p><strong>Umum:</strong> <a href="mailto:info@komunitasdigital.com">info@komunitasdigital.com</a></p>
+                                <p><strong>Support:</strong> <a href="mailto:support@komunitasdigital.com">support@komunitasdigital.com</a></p>
+                                <p><strong>Partnership:</strong> <a href="mailto:partnership@komunitasdigital.com">partnership@komunitasdigital.com</a></p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-card">
+                            <span class="info-icon">📱</span>
+                            <h3 class="info-title">Telepon</h3>
+                            <div class="info-details">
+                                <p><strong>Kantor:</strong> <a href="tel:+622150123456">+62 21 5012-3456</a></p>
+                                <p><strong>WhatsApp:</strong> <a href="https://wa.me/6281234567890">+62 812-3456-7890</a></p>
+                                <p><strong>Jam Operasional:</strong> Senin - Jumat, 09:00 - 18:00 WIB</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-card">
+                            <span class="info-icon">📍</span>
+                            <h3 class="info-title">Alamat</h3>
+                            <div class="info-details">
+                                <p><strong>Kantor Pusat:</strong></p>
+                                <p>Jl. Sudirman No. 123<br>
+                                Gedung Tech Hub, Lantai 15<br>
+                                Jakarta Pusat 10220<br>
+                                Indonesia</p>
+                                <p><a href="#" onclick="showDirections()">📍 Lihat Petunjuk Arah</a></p>
+                            </div>
+                        </div>
+                        
+                        <div class="emergency-contact">
+                            <div class="emergency-icon">🚨</div>
+                            <h3 class="emergency-title">Kontak Darurat</h3>
+                            <p class="emergency-info">
+                                Untuk masalah mendesak di luar jam kerja
+                            </p>
+                            <a href="tel:+6281234567890" class="emergency-button">📞 Hubungi Sekarang</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section class="map-section">
+            <div class="container">
+                <h2 class="section-title">🗺️ Lokasi Kami</h2>
+                <div class="map-container">
+                    <div class="map-placeholder">🗺️</div>
+                    <p><strong>Gedung Tech Hub, Lantai 15</strong></p>
+                    <p>Jl. Sudirman No. 123, Jakarta Pusat 10220</p>
+                    <p style="color: #666; margin-top: 1rem;">
+                        Lokasi strategis di pusat Jakarta, mudah diakses dengan transportasi umum.
+                        Tersedia parkir dan akses lift langsung ke lantai 15.
+                    </p>
+                </div>
+                
+                <div class="office-hours">
+                    <h3>🕐 Jam Operasional</h3>
+                    <div class="hours-grid">
+                        <div class="hours-item">
+                            <span class="day">Senin</span>
+                            <span class="time">09:00 - 18:00</span>
+                        </div>
+                        <div class="hours-item">
+                            <span class="day">Selasa</span>
+                            <span class="time">09:00 - 18:00</span>
+                        </div>
+                        <div class="hours-item">
+                            <span class="day">Rabu</span>
+                            <span class="time">09:00 - 18:00</span>
+                        </div>
+                        <div class="hours-item">
+                            <span class="day">Kamis</span>
+                            <span class="time">09:00 - 18:00</span>
+                        </div>
+                        <div class="hours-item">
+                            <span class="day">Jumat</span>
+                            <span class="time">09:00 - 18:00</span>
+                        </div>
+                        <div class="hours-item">
+                            <span class="day">Sabtu</span>
+                            <span class="time">10:00 - 15:00</span>
+                        </div>
+                        <div class="hours-item">
+                            <span class="day">Minggu</span>
+                            <span class="time closed">Tutup</span>
+                        </div>
+                        <div class="hours-item">
+                            <span class="day">Hari Libur</span>
+                            <span class="time closed">Tutup</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Media -->
+        <section class="social-media">
+            <div class="container">
+                <h2 class="section-title">🌐 Media Sosial</h2>
+                <p class="section-subtitle">Ikuti kami di berbagai platform untuk update terbaru</p>
+                
+                <div class="social-grid">
+                    <div class="social-card">
+                        <div class="social-icon">📘</div>
+                        <h3 class="social-name">Facebook</h3>
+                        <p class="social-handle">@KomunitasDigitalID</p>
+                        <div class="social-stats">
+                            <span>👥 15K Followers</span>
+                            <span>📝 500 Posts</span>
+                        </div>
+                        <a href="#" class="social-button">Follow</a>
+                    </div>
+                    
+                    <div class="social-card">
+                        <div class="social-icon">📷</div>
+                        <h3 class="social-name">Instagram</h3>
+                        <p class="social-handle">@komunitasdigital</p>
+                        <div class="social-stats">
+                            <span>👥 12K Followers</span>
+                            <span>📸 300 Posts</span>
+                        </div>
+                        <a href="#" class="social-button">Follow</a>
+                    </div>
+                    
+                    <div class="social-card">
+                        <div class="social-icon">🐦</div>
+                        <h3 class="social-name">Twitter</h3>
+                        <p class="social-handle">@KomunitasDigital</p>
+                        <div class="social-stats">
+                            <span>👥 8K Followers</span>
+                            <span>🐦 1.2K Tweets</span>
+                        </div>
+                        <a href="#" class="social-button">Follow</a>
+                    </div>
+                    
+                    <div class="social-card">
+                        <div class="social-icon">💼</div>
+                        <h3 class="social-name">LinkedIn</h3>
+                        <p class="social-handle">Komunitas Digital Indonesia</p>
+                        <div class="social-stats">
+                            <span>👥 10K Followers</span>
+                            <span>📄 200 Posts</span>
+                        </div>
+                        <a href="#" class="social-button">Follow</a>
+                    </div>
+                    
+                    <div class="social-card">
+                        <div class="social-icon">📺</div>
+                        <h3 class="social-name">YouTube</h3>
+                        <p class="social-handle">Komunitas Digital</p>
+                        <div class="social-stats">
+                            <span>👥 25K Subscribers</span>
+                            <span>🎥 150 Videos</span>
+                        </div>
+                        <a href="#" class="social-button">Subscribe</a>
+                    </div>
+                    
+                    <div class="social-card">
+                        <div class="social-icon">💬</div>
+                        <h3 class="social-name">Telegram</h3>
+                        <p class="social-handle">@KomunitasDigitalGroup</p>
+                        <div class="social-stats">
+                            <span>👥 5K Members</span>
+                            <span>💬 Active Daily</span>
+                        </div>
+                        <a href="#" class="social-button">Join</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <div class="container">
+                <h2 class="section-title">❓ Pertanyaan yang Sering Diajukan</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Bagaimana cara menghubungi tim support?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Anda bisa menghubungi tim support melalui email support@komunitasdigital.com, WhatsApp +62 812-3456-7890, atau mengisi formulir kontak di halaman ini. Tim kami akan merespons dalam 24 jam.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Apakah bisa berkunjung langsung ke kantor?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Ya, Anda bisa berkunjung ke kantor kami di Gedung Tech Hub, Lantai 15. Namun, kami sarankan untuk membuat janji terlebih dahulu melalui telepon atau email untuk memastikan tim yang tepat tersedia.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Berapa lama waktu respons untuk pertanyaan umum?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Untuk pertanyaan umum, kami berusaha merespons dalam 24 jam pada hari kerja. Untuk pertanyaan mendesak, Anda bisa menghubungi nomor WhatsApp kami untuk respons yang lebih cepat.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Bagaimana cara melaporkan masalah teknis?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Untuk masalah teknis, pilih "Bantuan Teknis" pada formulir kontak dan jelaskan masalah secara detail. Sertakan screenshot jika memungkinkan. Tim teknis kami akan segera menangani.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Apakah ada kontak khusus untuk media dan pers?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Ya, untuk pertanyaan media dan pers, silakan hubungi partnership@komunitasdigital.com atau pilih subjek "Kerjasama & Partnership" pada formulir kontak.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Komunitas Digital</h3>
+                    <p>Membangun koneksi dan berbagi pengetahuan dalam dunia digital.</p>
+                    <div style="margin-top: 1rem;">
+                        <a href="#" style="margin-right: 1rem;">📘 Facebook</a>
+                        <a href="#" style="margin-right: 1rem;">🐦 Twitter</a>
+                        <a href="#">📷 Instagram</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Navigasi</h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <a href="about.html">Tentang Kami</a>
+                        <a href="forum.html">Forum</a>
+                        <a href="events.html">Acara</a>
+                        <a href="blog.html">Blog</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Bantuan</h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <a href="membership.html">Keanggotaan</a>
+                        <a href="resources.html">Sumber Daya</a>
+                        <a href="gallery.html">Galeri</a>
+                        <a href="#">FAQ</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <p>📧 info@komunitasdigital.com</p>
+                    <p>📱 +62 812-3456-7890</p>
+                    <p>📍 Jakarta, Indonesia</p>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid #555; padding-top: 2rem; margin-top: 2rem; text-align: center;">
+                <p>&copy; 2024 Komunitas Digital. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Contact form submission
+        function submitContactForm(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData.entries());
+            
+            // Basic validation
+            if (!data.name || !data.email || !data.subject || !data.message) {
+                alert('Mohon lengkapi semua field yang wajib diisi (*).');
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(data.email)) {
+                alert('Format email tidak valid.');
+                return;
+            }
+            
+            // Phone validation (if provided)
+            if (data.phone) {
+                const phoneRegex = /^[\d\s\-\+\(\)]+$/;
+                if (!phoneRegex.test(data.phone)) {
+                    alert('Format nomor telepon tidak valid.');
+                    return;
+                }
+            }
+            
+            // Simulate form submission
+            const submitButton = event.target.querySelector('.submit-button');
+            submitButton.disabled = true;
+            submitButton.textContent = '⏳ Mengirim...';
+            
+            setTimeout(() => {
+                alert(`Terima kasih ${data.name}! Pesan Anda telah terkirim. Tim kami akan merespons dalam 24 jam ke email ${data.email}.`);
+                
+                // Reset form
+                event.target.reset();
+                submitButton.disabled = false;
+                submitButton.textContent = '📤 Kirim Pesan';
+                
+                // Show success message
+                showSuccessMessage();
+            }, 2000);
+        }
+        
+        // Show success message
+        function showSuccessMessage() {
+            const successDiv = document.createElement('div');
+            successDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #28a745;
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+                z-index: 1000;
+                animation: slideIn 0.3s ease;
+            `;
+            successDiv.innerHTML = '✅ Pesan berhasil dikirim!';
+            
+            document.body.appendChild(successDiv);
+            
+            setTimeout(() => {
+                successDiv.remove();
+            }, 5000);
+        }
+        
+        // FAQ toggle
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const toggle = element.querySelector('.faq-toggle');
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-question').forEach(q => {
+                if (q !== element) {
+                    q.classList.remove('active');
+                    q.nextElementSibling.classList.remove('active');
+                    q.querySelector('.faq-toggle').textContent = '+';
+                }
+            });
+            
+            // Toggle current FAQ
+            element.classList.toggle('active');
+            answer.classList.toggle('active');
+            toggle.textContent = element.classList.contains('active') ? '×' : '+';
+        }
+        
+        // Show directions
+        function showDirections() {
+            alert('Petunjuk Arah:\n\n🚇 Dari Stasiun MRT Bundaran HI: Jalan kaki 5 menit\n🚌 Bus TransJakarta: Halte Bundaran HI\n🚗 Parkir tersedia di basement gedung\n🏢 Masuk melalui lobby utama, naik lift ke lantai 15\n\nLandmark: Seberang Plaza Indonesia, dekat dengan Hotel Grand Hyatt');
+        }
+        
+        // Real-time form validation
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputs = document.querySelectorAll('.form-input, .form-select, .form-textarea');
+            
+            inputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    validateField(this);
+                });
+                
+                input.addEventListener('input', function() {
+                    if (this.classList.contains('error')) {
+                        validateField(this);
+                    }
+                });
+            });
+        });
+        
+        function validateField(field) {
+            const value = field.value.trim();
+            let isValid = true;
+            let errorMessage = '';
+            
+            // Remove previous error styling
+            field.classList.remove('error');
+            const existingError = field.parentNode.querySelector('.error-message');
+            if (existingError) {
+                existingError.remove();
+            }
+            
+            // Validate required fields
+            if (field.hasAttribute('required') && !value) {
+                isValid = false;
+                errorMessage = 'Field ini wajib diisi';
+            }
+            
+            // Validate email
+            if (field.type === 'email' && value) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(value)) {
+                    isValid = false;
+                    errorMessage = 'Format email tidak valid';
+                }
+            }
+            
+            // Validate phone
+            if (field.type === 'tel' && value) {
+                const phoneRegex = /^[\d\s\-\+\(\)]+$/;
+                if (!phoneRegex.test(value)) {
+                    isValid = false;
+                    errorMessage = 'Format nomor telepon tidak valid';
+                }
+            }
+            
+            // Show error if invalid
+            if (!isValid) {
+                field.classList.add('error');
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'error-message';
+                errorDiv.style.color = '#dc3545';
+                errorDiv.style.fontSize = '0.8rem';
+                errorDiv.style.marginTop = '0.25rem';
+                errorDiv.textContent = errorMessage;
+                field.parentNode.appendChild(errorDiv);
+            }
+            
+            return isValid;
+        }
+        
+        // Add error styling to CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            .form-input.error,
+            .form-select.error,
+            .form-textarea.error {
+                border-color: #dc3545 !important;
+                box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1) !important;
+            }
+            
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

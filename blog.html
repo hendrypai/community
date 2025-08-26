@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Komunitas - Komunitas Digital</title>
+    <meta name="description" content="Baca artikel terbaru tentang teknologi, tips, dan insight dari komunitas digital">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>">
+    <style>
+        .blog-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+            margin-top: 80px;
+            text-align: center;
+        }
+        
+        .blog-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+        
+        .blog-main {
+            /* Main blog content */
+        }
+        
+        .blog-sidebar {
+            /* Sidebar content */
+        }
+        
+        .blog-filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .blog-search {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 25px;
+            font-size: 1rem;
+        }
+        
+        .search-box button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .featured-post {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .featured-post:hover {
+            transform: translateY(-5px);
+        }
+        
+        .featured-image {
+            height: 300px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: white;
+        }
+        
+        .featured-content {
+            padding: 2rem;
+        }
+        
+        .post-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+            flex-wrap: wrap;
+        }
+        
+        .post-category {
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .post-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+        
+        .post-excerpt {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .read-more {
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .read-more:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+        
+        .post-stats {
+            display: flex;
+            gap: 1rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .blog-posts {
+            display: grid;
+            gap: 2rem;
+        }
+        
+        .blog-post {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 1.5rem;
+        }
+        
+        .blog-post:hover {
+            transform: translateY(-3px);
+        }
+        
+        .post-thumbnail {
+            height: 150px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+        
+        .post-content {
+            padding: 1.5rem 1.5rem 1.5rem 0;
+        }
+        
+        .post-content .post-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .post-content .post-excerpt {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .sidebar-widget {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .widget-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .popular-posts {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .popular-post {
+            display: flex;
+            gap: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .popular-post:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        
+        .popular-thumbnail {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .popular-content h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            line-height: 1.3;
+        }
+        
+        .popular-content p {
+            color: #666;
+            margin: 0;
+            font-size: 0.8rem;
+        }
+        
+        .categories-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .category-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: #333;
+        }
+        
+        .category-item:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .category-count {
+            background: #667eea;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+        
+        .category-item:hover .category-count {
+            background: white;
+            color: #667eea;
+        }
+        
+        .tags-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .tag {
+            background: #f8f9fa;
+            color: #667eea;
+            padding: 5px 12px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .tag:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .newsletter {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .newsletter h3 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .newsletter p {
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .newsletter-form input {
+            padding: 12px 15px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+        }
+        
+        .newsletter-form button {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .newsletter-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+        
+        .pagination a {
+            padding: 10px 15px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 10px;
+            border: 2px solid #667eea;
+            transition: all 0.3s ease;
+        }
+        
+        .pagination a:hover,
+        .pagination a.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .comments-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+        
+        .comment {
+            border-bottom: 1px solid #eee;
+            padding: 1.5rem 0;
+        }
+        
+        .comment:last-child {
+            border-bottom: none;
+        }
+        
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .comment-author {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .comment-date {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .comment-content {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .comment-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .comment-actions button {
+            background: none;
+            border: none;
+            color: #667eea;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        .comment-form {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        @media (max-width: 768px) {
+            .blog-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .blog-post {
+                grid-template-columns: 1fr;
+            }
+            
+            .post-thumbnail {
+                height: 200px;
+            }
+            
+            .post-content {
+                padding: 1.5rem;
+            }
+            
+            .blog-filters {
+                justify-content: center;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header dan Navigation -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">🌐 Komunitas Digital</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="about.html">Tentang Kami</a></li>
+                <li><a href="forum.html">Forum</a></li>
+                <li><a href="events.html">Acara</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="gallery.html">Galeri</a></li>
+                <li><a href="membership.html">Keanggotaan</a></li>
+                <li><a href="resources.html">Sumber Daya</a></li>
+                <li><a href="contact.html">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Blog Header -->
+    <section class="blog-header">
+        <div class="container">
+            <h1>📝 Blog Komunitas</h1>
+            <p>Artikel, tips, dan insight terbaru dari dunia teknologi digital</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <section class="section">
+            <div class="container">
+                <!-- Search and Filters -->
+                <div class="blog-search">
+                    <div class="search-box">
+                        <input type="text" placeholder="Cari artikel..." id="blogSearch">
+                        <button onclick="searchBlog()">🔍 Cari</button>
+                    </div>
+                </div>
+                
+                <div class="blog-filters">
+                    <button class="filter-btn active" data-category="all">📋 Semua</button>
+                    <button class="filter-btn" data-category="teknologi">💻 Teknologi</button>
+                    <button class="filter-btn" data-category="tutorial">📚 Tutorial</button>
+                    <button class="filter-btn" data-category="tips">💡 Tips</button>
+                    <button class="filter-btn" data-category="berita">📰 Berita</button>
+                    <button class="filter-btn" data-category="review">⭐ Review</button>
+                </div>
+
+                <!-- Blog Container -->
+                <div class="blog-container">
+                    <!-- Main Blog Content -->
+                    <div class="blog-main">
+                        <!-- Featured Post -->
+                        <article class="featured-post" data-category="teknologi">
+                            <div class="featured-image">🚀</div>
+                            <div class="featured-content">
+                                <div class="post-meta">
+                                    <span class="post-category">Teknologi</span>
+                                    <span>📅 15 Februari 2024</span>
+                                    <span>👤 Admin Komunitas</span>
+                                    <span>⏱️ 8 menit baca</span>
+                                </div>
+                                <h2 class="post-title">Masa Depan Artificial Intelligence: Tren dan Prediksi 2024</h2>
+                                <p class="post-excerpt">
+                                    Artificial Intelligence terus berkembang pesat dan mengubah cara kita bekerja dan berinteraksi. Artikel ini membahas tren terbaru AI di tahun 2024, mulai dari generative AI, machine learning, hingga implementasi AI dalam berbagai industri. Pelajari bagaimana teknologi ini akan mempengaruhi masa depan dan bagaimana kita bisa mempersiapkan diri.
+                                </p>
+                                <div class="post-actions">
+                                    <a href="#" class="read-more">Baca Selengkapnya</a>
+                                    <div class="post-stats">
+                                        <span>👁️ 1,234 views</span>
+                                        <span>💬 23 komentar</span>
+                                        <span>❤️ 89 likes</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Blog Posts Grid -->
+                        <div class="blog-posts">
+                            <article class="blog-post" data-category="tutorial">
+                                <div class="post-thumbnail">📚</div>
+                                <div class="post-content">
+                                    <div class="post-meta">
+                                        <span class="post-category">Tutorial</span>
+                                        <span>📅 12 Februari 2024</span>
+                                        <span>👤 Budi Santoso</span>
+                                    </div>
+                                    <h3 class="post-title">Tutorial Lengkap: Membangun Website dengan React dan Next.js</h3>
+                                    <p class="post-excerpt">
+                                        Panduan step-by-step untuk membuat website modern menggunakan React dan Next.js. Mulai dari setup project hingga deployment.
+                                    </p>
+                                    <div class="post-actions">
+                                        <a href="#" class="read-more">Baca Tutorial</a>
+                                        <div class="post-stats">
+                                            <span>👁️ 856 views</span>
+                                            <span>💬 15 komentar</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="blog-post" data-category="tips">
+                                <div class="post-thumbnail">💡</div>
+                                <div class="post-content">
+                                    <div class="post-meta">
+                                        <span class="post-category">Tips</span>
+                                        <span>📅 10 Februari 2024</span>
+                                        <span>👤 Sari Dewi</span>
+                                    </div>
+                                    <h3 class="post-title">10 Tips Produktivitas untuk Developer</h3>
+                                    <p class="post-excerpt">
+                                        Tips dan trik untuk meningkatkan produktivitas sebagai developer, mulai dari tools, workflow, hingga time management.
+                                    </p>
+                                    <div class="post-actions">
+                                        <a href="#" class="read-more">Baca Tips</a>
+                                        <div class="post-stats">
+                                            <span>👁️ 642 views</span>
+                                            <span>💬 8 komentar</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="blog-post" data-category="berita">
+                                <div class="post-thumbnail">📰</div>
+                                <div class="post-content">
+                                    <div class="post-meta">
+                                        <span class="post-category">Berita</span>
+                                        <span>📅 8 Februari 2024</span>
+                                        <span>👤 Tim Editorial</span>
+                                    </div>
+                                    <h3 class="post-title">Update Terbaru: Google Meluncurkan Gemini AI</h3>
+                                    <p class="post-excerpt">
+                                        Google resmi meluncurkan Gemini AI, model AI terbaru yang diklaim lebih canggih dari ChatGPT. Simak fitur dan kemampuannya.
+                                    </p>
+                                    <div class="post-actions">
+                                        <a href="#" class="read-more">Baca Berita</a>
+                                        <div class="post-stats">
+                                            <span>👁️ 1,123 views</span>
+                                            <span>💬 31 komentar</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="blog-post" data-category="review">
+                                <div class="post-thumbnail">⭐</div>
+                                <div class="post-content">
+                                    <div class="post-meta">
+                                        <span class="post-category">Review</span>
+                                        <span>📅 5 Februari 2024</span>
+                                        <span>👤 Ahmad Rizki</span>
+                                    </div>
+                                    <h3 class="post-title">Review: VS Code Extensions Terbaik untuk Developer 2024</h3>
+                                    <p class="post-excerpt">
+                                        Review lengkap extension VS Code yang wajib dimiliki developer untuk meningkatkan produktivitas coding.
+                                    </p>
+                                    <div class="post-actions">
+                                        <a href="#" class="read-more">Baca Review</a>
+                                        <div class="post-stats">
+                                            <span>👁️ 789 views</span>
+                                            <span>💬 12 komentar</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="blog-post" data-category="teknologi">
+                                <div class="post-thumbnail">🔐</div>
+                                <div class="post-content">
+                                    <div class="post-meta">
+                                        <span class="post-category">Teknologi</span>
+                                        <span>📅 3 Februari 2024</span>
+                                        <span>👤 Lisa Permata</span>
+                                    </div>
+                                    <h3 class="post-title">Cybersecurity: Melindungi Data di Era Digital</h3>
+                                    <p class="post-excerpt">
+                                        Pentingnya cybersecurity dan best practices untuk melindungi data pribadi dan perusahaan dari ancaman cyber.
+                                    </p>
+                                    <div class="post-actions">
+                                        <a href="#" class="read-more">Baca Artikel</a>
+                                        <div class="post-stats">
+                                            <span>👁️ 567 views</span>
+                                            <span>💬 7 komentar</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="blog-post" data-category="tutorial">
+                                <div class="post-thumbnail">🐍</div>
+                                <div class="post-content">
+                                    <div class="post-meta">
+                                        <span class="post-category">Tutorial</span>
+                                        <span>📅 1 Februari 2024</span>
+                                        <span>👤 Eko Prasetyo</span>
+                                    </div>
+                                    <h3 class="post-title">Belajar Python untuk Data Science: Panduan Pemula</h3>
+                                    <p class="post-excerpt">
+                                        Tutorial komprehensif untuk memulai journey data science menggunakan Python, pandas, dan matplotlib.
+                                    </p>
+                                    <div class="post-actions">
+                                        <a href="#" class="read-more">Mulai Belajar</a>
+                                        <div class="post-stats">
+                                            <span>👁️ 1,456 views</span>
+                                            <span>💬 28 komentar</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- Pagination -->
+                        <div class="pagination">
+                            <a href="#">‹ Sebelumnya</a>
+                            <a href="#" class="active">1</a>
+                            <a href="#">2</a>
+                            <a href="#">3</a>
+                            <a href="#">4</a>
+                            <a href="#">Selanjutnya ›</a>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="blog-sidebar">
+                        <!-- Popular Posts -->
+                        <div class="sidebar-widget">
+                            <h3 class="widget-title">🔥 Artikel Populer</h3>
+                            <div class="popular-posts">
+                                <div class="popular-post">
+                                    <div class="popular-thumbnail">🚀</div>
+                                    <div class="popular-content">
+                                        <h4>Masa Depan AI: Tren 2024</h4>
+                                        <p>15 Feb 2024 • 1,234 views</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="popular-post">
+                                    <div class="popular-thumbnail">🐍</div>
+                                    <div class="popular-content">
+                                        <h4>Python untuk Data Science</h4>
+                                        <p>1 Feb 2024 • 1,456 views</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="popular-post">
+                                    <div class="popular-thumbnail">📰</div>
+                                    <div class="popular-content">
+                                        <h4>Google Gemini AI Launch</h4>
+                                        <p>8 Feb 2024 • 1,123 views</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="popular-post">
+                                    <div class="popular-thumbnail">📚</div>
+                                    <div class="popular-content">
+                                        <h4>React & Next.js Tutorial</h4>
+                                        <p>12 Feb 2024 • 856 views</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Categories -->
+                        <div class="sidebar-widget">
+                            <h3 class="widget-title">📂 Kategori</h3>
+                            <div class="categories-list">
+                                <a href="#" class="category-item">
+                                    <span>💻 Teknologi</span>
+                                    <span class="category-count">24</span>
+                                </a>
+                                <a href="#" class="category-item">
+                                    <span>📚 Tutorial</span>
+                                    <span class="category-count">18</span>
+                                </a>
+                                <a href="#" class="category-item">
+                                    <span>💡 Tips</span>
+                                    <span class="category-count">15</span>
+                                </a>
+                                <a href="#" class="category-item">
+                                    <span>📰 Berita</span>
+                                    <span class="category-count">12</span>
+                                </a>
+                                <a href="#" class="category-item">
+                                    <span>⭐ Review</span>
+                                    <span class="category-count">8</span>
+                                </a>
+                                <a href="#" class="category-item">
+                                    <span>🎯 Career</span>
+                                    <span class="category-count">6</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Tags -->
+                        <div class="sidebar-widget">
+                            <h3 class="widget-title">🏷️ Tags</h3>
+                            <div class="tags-cloud">
+                                <a href="#" class="tag">JavaScript</a>
+                                <a href="#" class="tag">React</a>
+                                <a href="#" class="tag">Python</a>
+                                <a href="#" class="tag">AI</a>
+                                <a href="#" class="tag">Machine Learning</a>
+                                <a href="#" class="tag">Web Development</a>
+                                <a href="#" class="tag">CSS</a>
+                                <a href="#" class="tag">Node.js</a>
+                                <a href="#" class="tag">Database</a>
+                                <a href="#" class="tag">API</a>
+                                <a href="#" class="tag">DevOps</a>
+                                <a href="#" class="tag">Cloud</a>
+                            </div>
+                        </div>
+
+                        <!-- Newsletter -->
+                        <div class="sidebar-widget newsletter">
+                            <h3>📧 Newsletter</h3>
+                            <p>Dapatkan artikel terbaru langsung di email Anda!</p>
+                            <form class="newsletter-form">
+                                <input type="email" placeholder="Email Anda" required>
+                                <button type="submit">Berlangganan</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comments Section (Example for single post) -->
+                <div class="comments-section" style="display: none;">
+                    <h3>💬 Komentar (23)</h3>
+                    
+                    <div class="comment">
+                        <div class="comment-header">
+                            <span class="comment-author">👤 Andi Wijaya</span>
+                            <span class="comment-date">15 Februari 2024, 14:30</span>
+                        </div>
+                        <div class="comment-content">
+                            Artikel yang sangat informatif! AI memang sedang berkembang pesat dan akan mengubah banyak aspek kehidupan kita. Terima kasih atas insightnya.
+                        </div>
+                        <div class="comment-actions">
+                            <button>👍 Like (5)</button>
+                            <button>💬 Reply</button>
+                        </div>
+                    </div>
+                    
+                    <div class="comment">
+                        <div class="comment-header">
+                            <span class="comment-author">👤 Maya Sari</span>
+                            <span class="comment-date">15 Februari 2024, 16:45</span>
+                        </div>
+                        <div class="comment-content">
+                            Setuju banget! Saya sudah mulai belajar tentang AI dan machine learning. Ada rekomendasi course atau resource yang bagus?
+                        </div>
+                        <div class="comment-actions">
+                            <button>👍 Like (3)</button>
+                            <button>💬 Reply</button>
+                        </div>
+                    </div>
+                    
+                    <div class="comment">
+                        <div class="comment-header">
+                            <span class="comment-author">👤 Rudi Hartono</span>
+                            <span class="comment-date">16 Februari 2024, 09:15</span>
+                        </div>
+                        <div class="comment-content">
+                            Artikel yang bagus! Saya berharap ada lebih banyak pembahasan tentang ethical AI dan dampaknya terhadap pekerjaan manusia.
+                        </div>
+                        <div class="comment-actions">
+                            <button>👍 Like (7)</button>
+                            <button>💬 Reply</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Comment Form -->
+                    <form class="comment-form">
+                        <h4>Tinggalkan Komentar</h4>
+                        <div class="form-group">
+                            <label for="commentName">Nama</label>
+                            <input type="text" id="commentName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="commentEmail">Email</label>
+                            <input type="email" id="commentEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="commentContent">Komentar</label>
+                            <textarea id="commentContent" placeholder="Tulis komentar Anda..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Kirim Komentar</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Komunitas Digital</h3>
+                    <p>Membangun koneksi dan berbagi pengetahuan dalam dunia digital.</p>
+                    <div style="margin-top: 1rem;">
+                        <a href="#" style="margin-right: 1rem;">📘 Facebook</a>
+                        <a href="#" style="margin-right: 1rem;">🐦 Twitter</a>
+                        <a href="#">📷 Instagram</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Navigasi</h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <a href="about.html">Tentang Kami</a>
+                        <a href="forum.html">Forum</a>
+                        <a href="events.html">Acara</a>
+                        <a href="blog.html">Blog</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Bantuan</h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <a href="contact.html">Kontak</a>
+                        <a href="resources.html">Sumber Daya</a>
+                        <a href="membership.html">Keanggotaan</a>
+                        <a href="#">FAQ</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <p>📧 info@komunitasdigital.com</p>
+                    <p>📱 +62 812-3456-7890</p>
+                    <p>📍 Jakarta, Indonesia</p>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid #555; padding-top: 2rem; margin-top: 2rem; text-align: center;">
+                <p>&copy; 2024 Komunitas Digital. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Blog search functionality
+        function searchBlog() {
+            const searchTerm = document.getElementById('blogSearch').value.toLowerCase();
+            const posts = document.querySelectorAll('.blog-post, .featured-post');
+            
+            posts.forEach(post => {
+                const title = post.querySelector('.post-title').textContent.toLowerCase();
+                const excerpt = post.querySelector('.post-excerpt').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || excerpt.includes(searchTerm)) {
+                    post.style.display = 'block';
+                } else {
+                    post.style.display = 'none';
+                }
+            });
+        }
+        
+        // Category filter functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const posts = document.querySelectorAll('.blog-post, .featured-post');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    // Add active class to clicked button
+                    btn.classList.add('active');
+                    
+                    const category = btn.dataset.category;
+                    
+                    // Filter posts
+                    posts.forEach(post => {
+                        if (category === 'all' || post.dataset.category === category) {
+                            post.style.display = 'block';
+                        } else {
+                            post.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Newsletter form
+            const newsletterForm = document.querySelector('.newsletter-form');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const email = this.querySelector('input[type="email"]').value;
+                    alert('Terima kasih! Anda telah berlangganan newsletter dengan email: ' + email);
+                    this.reset();
+                });
+            }
+            
+            // Comment form
+            const commentForm = document.querySelector('.comment-form');
+            if (commentForm) {
+                commentForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Komentar Anda telah dikirim dan menunggu moderasi.');
+                    this.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>

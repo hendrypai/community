@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keanggotaan - Komunitas Digital</title>
+    <meta name="description" content="Bergabunglah dengan Komunitas Digital dan nikmati berbagai manfaat eksklusif">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>">
+    <style>
+        .membership-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+            margin-top: 80px;
+            text-align: center;
+        }
+        
+        .membership-plans {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        
+        .plan-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+        
+        .plan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+        
+        .plan-card.featured {
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+        
+        .plan-card.featured::before {
+            content: '⭐ POPULER';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #667eea;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .plan-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .plan-name {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .plan-price {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        
+        .plan-period {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+        
+        .plan-features {
+            list-style: none;
+            padding: 0;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        
+        .plan-features li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-icon {
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        .feature-unavailable {
+            color: #dc3545;
+        }
+        
+        .feature-unavailable .feature-icon {
+            color: #dc3545;
+        }
+        
+        .plan-button {
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .plan-button:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+        
+        .plan-button.secondary {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        
+        .plan-button.secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .benefits-section {
+            background: #f8f9fa;
+            padding: 4rem 0;
+            margin: 4rem 0;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .benefit-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .benefit-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .benefit-description {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .registration-form {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin: 4rem 0;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1rem;
+            background: white;
+            cursor: pointer;
+        }
+        
+        .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1rem;
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .form-checkbox input {
+            margin-top: 0.2rem;
+        }
+        
+        .form-checkbox label {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #555;
+        }
+        
+        .form-checkbox a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .form-checkbox a:hover {
+            text-decoration: underline;
+        }
+        
+        .submit-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .submit-button:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+        
+        .submit-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .testimonials {
+            margin: 4rem 0;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .testimonial-quote {
+            font-size: 3rem;
+            color: #667eea;
+            position: absolute;
+            top: -10px;
+            left: 20px;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            line-height: 1.6;
+            margin: 1rem 0 2rem 0;
+            color: #555;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .author-info h4 {
+            margin: 0;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        .author-info p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .stats-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            margin: 4rem 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .faq-section {
+            margin: 4rem 0;
+        }
+        
+        .faq-item {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            background: #e9ecef;
+        }
+        
+        .faq-question.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-answer.active {
+            padding: 1.5rem;
+            max-height: 200px;
+        }
+        
+        .faq-toggle {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-question.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+        
+        @media (max-width: 768px) {
+            .membership-plans {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .plan-card.featured {
+                transform: none;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header dan Navigation -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">🌐 Komunitas Digital</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="about.html">Tentang Kami</a></li>
+                <li><a href="forum.html">Forum</a></li>
+                <li><a href="events.html">Acara</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="gallery.html">Galeri</a></li>
+                <li><a href="membership.html">Keanggotaan</a></li>
+                <li><a href="resources.html">Sumber Daya</a></li>
+                <li><a href="contact.html">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Membership Header -->
+    <section class="membership-header">
+        <div class="container">
+            <h1>👥 Keanggotaan Komunitas</h1>
+            <p>Bergabunglah dengan ribuan developer dan nikmati akses eksklusif ke berbagai manfaat</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Membership Plans -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">💎 Pilihan Keanggotaan</h2>
+                <p class="section-subtitle">Pilih paket keanggotaan yang sesuai dengan kebutuhan Anda</p>
+                
+                <div class="membership-plans">
+                    <!-- Free Plan -->
+                    <div class="plan-card">
+                        <div class="plan-icon">🆓</div>
+                        <h3 class="plan-name">Gratis</h3>
+                        <div class="plan-price">Rp 0</div>
+                        <div class="plan-period">Selamanya</div>
+                        
+                        <ul class="plan-features">
+                            <li><span class="feature-icon">✅</span> Akses forum diskusi</li>
+                            <li><span class="feature-icon">✅</span> Membaca artikel blog</li>
+                            <li><span class="feature-icon">✅</span> Melihat galeri kegiatan</li>
+                            <li><span class="feature-icon">✅</span> Notifikasi acara publik</li>
+                            <li class="feature-unavailable"><span class="feature-icon">❌</span> Akses workshop premium</li>
+                            <li class="feature-unavailable"><span class="feature-icon">❌</span> Sertifikat kehadiran</li>
+                            <li class="feature-unavailable"><span class="feature-icon">❌</span> Akses materi eksklusif</li>
+                            <li class="feature-unavailable"><span class="feature-icon">❌</span> Mentoring 1-on-1</li>
+                        </ul>
+                        
+                        <button class="plan-button secondary" onclick="selectPlan('free')">Daftar Gratis</button>
+                    </div>
+                    
+                    <!-- Premium Plan -->
+                    <div class="plan-card featured">
+                        <div class="plan-icon">⭐</div>
+                        <h3 class="plan-name">Premium</h3>
+                        <div class="plan-price">Rp 99K</div>
+                        <div class="plan-period">per bulan</div>
+                        
+                        <ul class="plan-features">
+                            <li><span class="feature-icon">✅</span> Semua fitur gratis</li>
+                            <li><span class="feature-icon">✅</span> Akses workshop premium</li>
+                            <li><span class="feature-icon">✅</span> Sertifikat kehadiran</li>
+                            <li><span class="feature-icon">✅</span> Akses materi eksklusif</li>
+                            <li><span class="feature-icon">✅</span> Priority support</li>
+                            <li><span class="feature-icon">✅</span> Diskon acara berbayar</li>
+                            <li><span class="feature-icon">✅</span> Akses grup Telegram VIP</li>
+                            <li class="feature-unavailable"><span class="feature-icon">❌</span> Mentoring 1-on-1</li>
+                        </ul>
+                        
+                        <button class="plan-button" onclick="selectPlan('premium')">Pilih Premium</button>
+                    </div>
+                    
+                    <!-- VIP Plan -->
+                    <div class="plan-card">
+                        <div class="plan-icon">👑</div>
+                        <h3 class="plan-name">VIP</h3>
+                        <div class="plan-price">Rp 299K</div>
+                        <div class="plan-period">per bulan</div>
+                        
+                        <ul class="plan-features">
+                            <li><span class="feature-icon">✅</span> Semua fitur premium</li>
+                            <li><span class="feature-icon">✅</span> Mentoring 1-on-1 bulanan</li>
+                            <li><span class="feature-icon">✅</span> Akses semua course</li>
+                            <li><span class="feature-icon">✅</span> Review code personal</li>
+                            <li><span class="feature-icon">✅</span> Akses job board eksklusif</li>
+                            <li><span class="feature-icon">✅</span> Networking dengan expert</li>
+                            <li><span class="feature-icon">✅</span> Gratis semua acara</li>
+                            <li><span class="feature-icon">✅</span> Sertifikat profesional</li>
+                        </ul>
+                        
+                        <button class="plan-button" onclick="selectPlan('vip')">Pilih VIP</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits Section -->
+        <section class="benefits-section">
+            <div class="container">
+                <h2 class="section-title">🎯 Manfaat Bergabung</h2>
+                <p class="section-subtitle">Dapatkan akses ke berbagai keuntungan eksklusif sebagai anggota komunitas</p>
+                
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🎓</div>
+                        <h3 class="benefit-title">Pembelajaran Berkelanjutan</h3>
+                        <p class="benefit-description">
+                            Akses ke workshop, webinar, dan materi pembelajaran terbaru di bidang teknologi dan programming.
+                        </p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🤝</div>
+                        <h3 class="benefit-title">Networking Profesional</h3>
+                        <p class="benefit-description">
+                            Terhubung dengan developer, startup founder, dan profesional IT dari berbagai industri.
+                        </p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-icon">💼</div>
+                        <h3 class="benefit-title">Peluang Karir</h3>
+                        <p class="benefit-description">
+                            Akses ke job board eksklusif dan informasi lowongan kerja dari partner perusahaan.
+                        </p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🏆</div>
+                        <h3 class="benefit-title">Sertifikasi</h3>
+                        <p class="benefit-description">
+                            Dapatkan sertifikat kehadiran dan penyelesaian course yang diakui industri.
+                        </p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🚀</div>
+                        <h3 class="benefit-title">Project Collaboration</h3>
+                        <p class="benefit-description">
+                            Kesempatan berkolaborasi dalam project open source dan startup idea.
+                        </p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-icon">💡</div>
+                        <h3 class="benefit-title">Mentoring</h3>
+                        <p class="benefit-description">
+                            Bimbingan langsung dari senior developer dan industry expert.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="container">
+                <h2>📊 Komunitas dalam Angka</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">5,000+</div>
+                        <div class="stat-label">Anggota Aktif</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">150+</div>
+                        <div class="stat-label">Workshop Terselenggara</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Partner Perusahaan</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">95%</div>
+                        <div class="stat-label">Tingkat Kepuasan</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Form -->
+        <section class="section">
+            <div class="container">
+                <div class="registration-form">
+                    <h2 class="section-title">📝 Formulir Pendaftaran</h2>
+                    <p class="section-subtitle">Lengkapi data diri Anda untuk bergabung dengan komunitas</p>
+                    
+                    <form id="membershipForm" onsubmit="submitForm(event)">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="firstName" class="form-label">Nama Depan *</label>
+                                <input type="text" id="firstName" name="firstName" class="form-input" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="lastName" class="form-label">Nama Belakang *</label>
+                                <input type="text" id="lastName" name="lastName" class="form-input" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email *</label>
+                                <input type="email" id="email" name="email" class="form-input" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone" class="form-label">Nomor Telepon *</label>
+                                <input type="tel" id="phone" name="phone" class="form-input" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="profession" class="form-label">Profesi *</label>
+                                <select id="profession" name="profession" class="form-select" required>
+                                    <option value="">Pilih Profesi</option>
+                                    <option value="student">Mahasiswa/Pelajar</option>
+                                    <option value="developer">Software Developer</option>
+                                    <option value="designer">UI/UX Designer</option>
+                                    <option value="manager">Project Manager</option>
+                                    <option value="entrepreneur">Entrepreneur</option>
+                                    <option value="freelancer">Freelancer</option>
+                                    <option value="other">Lainnya</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="experience" class="form-label">Pengalaman *</label>
+                                <select id="experience" name="experience" class="form-select" required>
+                                    <option value="">Pilih Pengalaman</option>
+                                    <option value="beginner">Pemula (< 1 tahun)</option>
+                                    <option value="intermediate">Menengah (1-3 tahun)</option>
+                                    <option value="advanced">Lanjutan (3-5 tahun)</option>
+                                    <option value="expert">Expert (> 5 tahun)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="skills" class="form-label">Keahlian/Teknologi yang Dikuasai</label>
+                            <input type="text" id="skills" name="skills" class="form-input" placeholder="Contoh: JavaScript, React, Node.js, Python">
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="membershipType" class="form-label">Jenis Keanggotaan *</label>
+                            <select id="membershipType" name="membershipType" class="form-select" required>
+                                <option value="">Pilih Jenis Keanggotaan</option>
+                                <option value="free">Gratis</option>
+                                <option value="premium">Premium (Rp 99K/bulan)</option>
+                                <option value="vip">VIP (Rp 299K/bulan)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="motivation" class="form-label">Motivasi Bergabung</label>
+                            <textarea id="motivation" name="motivation" class="form-textarea" placeholder="Ceritakan mengapa Anda ingin bergabung dengan komunitas ini..."></textarea>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="referral" class="form-label">Dari mana Anda mengetahui komunitas ini?</label>
+                            <select id="referral" name="referral" class="form-select">
+                                <option value="">Pilih Sumber</option>
+                                <option value="social-media">Media Sosial</option>
+                                <option value="friend">Teman/Kolega</option>
+                                <option value="search-engine">Mesin Pencari</option>
+                                <option value="event">Acara/Workshop</option>
+                                <option value="blog">Blog/Artikel</option>
+                                <option value="other">Lainnya</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="newsletter" name="newsletter" checked>
+                            <label for="newsletter">
+                                Saya ingin menerima newsletter dan update terbaru dari komunitas
+                            </label>
+                        </div>
+                        
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="terms" name="terms" required>
+                            <label for="terms">
+                                Saya menyetujui <a href="#" onclick="showTerms()">Syarat dan Ketentuan</a> serta <a href="#" onclick="showPrivacy()">Kebijakan Privasi</a> *
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="submit-button">🚀 Daftar Sekarang</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials">
+            <div class="container">
+                <h2 class="section-title">💬 Testimoni Anggota</h2>
+                <p class="section-subtitle">Dengar langsung dari anggota komunitas tentang pengalaman mereka</p>
+                
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"</div>
+                        <p class="testimonial-text">
+                            Bergabung dengan komunitas ini adalah keputusan terbaik dalam karir saya. Workshop dan networking yang tersedia sangat membantu pengembangan skill dan karir.
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">AS</div>
+                            <div class="author-info">
+                                <h4>Ahmad Syahputra</h4>
+                                <p>Senior Frontend Developer</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"</div>
+                        <p class="testimonial-text">
+                            Mentoring program di sini luar biasa! Saya bisa belajar langsung dari expert dan mendapat feedback yang sangat berharga untuk project saya.
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">RP</div>
+                            <div class="author-info">
+                                <h4>Rina Pratiwi</h4>
+                                <p>Full Stack Developer</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"</div>
+                        <p class="testimonial-text">
+                            Komunitas yang sangat supportive! Dari sini saya mendapat banyak teman, knowledge, dan bahkan job opportunity yang mengubah hidup saya.
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">BW</div>
+                            <div class="author-info">
+                                <h4>Budi Wijaya</h4>
+                                <p>DevOps Engineer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <div class="container">
+                <h2 class="section-title">❓ Pertanyaan yang Sering Diajukan</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Apakah ada biaya tersembunyi untuk keanggotaan premium?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Tidak ada biaya tersembunyi. Harga yang tertera sudah final dan mencakup semua fitur yang disebutkan dalam paket keanggotaan.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Bisakah saya upgrade atau downgrade keanggotaan kapan saja?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Ya, Anda bisa mengubah jenis keanggotaan kapan saja melalui dashboard member atau dengan menghubungi tim support kami.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Bagaimana cara mengakses materi eksklusif untuk member premium?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Setelah upgrade ke premium, Anda akan mendapat akses ke area member khusus di website dan link grup Telegram VIP dalam 24 jam.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Apakah sertifikat yang diberikan diakui industri?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Ya, sertifikat kami diakui oleh partner perusahaan dan dapat digunakan untuk meningkatkan profil profesional Anda di LinkedIn.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Bagaimana sistem mentoring 1-on-1 bekerja?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Member VIP akan dipasangkan dengan mentor sesuai bidang keahlian. Sesi mentoring dilakukan via video call selama 1 jam per bulan dengan jadwal yang fleksibel.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Komunitas Digital</h3>
+                    <p>Membangun koneksi dan berbagi pengetahuan dalam dunia digital.</p>
+                    <div style="margin-top: 1rem;">
+                        <a href="#" style="margin-right: 1rem;">📘 Facebook</a>
+                        <a href="#" style="margin-right: 1rem;">🐦 Twitter</a>
+                        <a href="#">📷 Instagram</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Navigasi</h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <a href="about.html">Tentang Kami</a>
+                        <a href="forum.html">Forum</a>
+                        <a href="events.html">Acara</a>
+                        <a href="blog.html">Blog</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Bantuan</h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <a href="contact.html">Kontak</a>
+                        <a href="resources.html">Sumber Daya</a>
+                        <a href="gallery.html">Galeri</a>
+                        <a href="#">FAQ</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <p>📧 info@komunitasdigital.com</p>
+                    <p>📱 +62 812-3456-7890</p>
+                    <p>📍 Jakarta, Indonesia</p>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid #555; padding-top: 2rem; margin-top: 2rem; text-align: center;">
+                <p>&copy; 2024 Komunitas Digital. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Form validation and submission
+        function submitForm(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData.entries());
+            
+            // Basic validation
+            if (!data.firstName || !data.lastName || !data.email || !data.phone || !data.profession || !data.experience || !data.membershipType) {
+                alert('Mohon lengkapi semua field yang wajib diisi (*).');
+                return;
+            }
+            
+            if (!data.terms) {
+                alert('Anda harus menyetujui syarat dan ketentuan untuk melanjutkan.');
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(data.email)) {
+                alert('Format email tidak valid.');
+                return;
+            }
+            
+            // Phone validation
+            const phoneRegex = /^[\d\s\-\+\(\)]+$/;
+            if (!phoneRegex.test(data.phone)) {
+                alert('Format nomor telepon tidak valid.');
+                return;
+            }
+            
+            // Simulate form submission
+            const submitButton = event.target.querySelector('.submit-button');
+            submitButton.disabled = true;
+            submitButton.textContent = '⏳ Memproses...';
+            
+            setTimeout(() => {
+                alert(`Selamat! Pendaftaran Anda sebagai member ${data.membershipType} berhasil. Tim kami akan menghubungi Anda dalam 24 jam.`);
+                
+                // Reset form
+                event.target.reset();
+                submitButton.disabled = false;
+                submitButton.textContent = '🚀 Daftar Sekarang';
+                
+                // Redirect based on membership type
+                if (data.membershipType === 'premium' || data.membershipType === 'vip') {
+                    if (confirm('Apakah Anda ingin melanjutkan ke halaman pembayaran?')) {
+                        // In real implementation, redirect to payment gateway
+                        alert('Redirecting to payment page...');
+                    }
+                }
+            }, 2000);
+        }
+        
+        // Plan selection
+        function selectPlan(planType) {
+            const membershipSelect = document.getElementById('membershipType');
+            membershipSelect.value = planType;
+            
+            // Scroll to form
+            document.querySelector('.registration-form').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+            
+            // Highlight the form
+            const form = document.querySelector('.registration-form');
+            form.style.border = '3px solid #667eea';
+            setTimeout(() => {
+                form.style.border = 'none';
+            }, 2000);
+        }
+        
+        // FAQ toggle
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const toggle = element.querySelector('.faq-toggle');
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-question').forEach(q => {
+                if (q !== element) {
+                    q.classList.remove('active');
+                    q.nextElementSibling.classList.remove('active');
+                    q.querySelector('.faq-toggle').textContent = '+';
+                }
+            });
+            
+            // Toggle current FAQ
+            element.classList.toggle('active');
+            answer.classList.toggle('active');
+            toggle.textContent = element.classList.contains('active') ? '×' : '+';
+        }
+        
+        // Show terms and conditions
+        function showTerms() {
+            alert('Syarat dan Ketentuan:\n\n1. Anggota wajib mematuhi kode etik komunitas\n2. Dilarang melakukan spam atau promosi berlebihan\n3. Hormati sesama anggota komunitas\n4. Pembayaran keanggotaan tidak dapat dikembalikan\n5. Komunitas berhak menghentikan keanggotaan jika melanggar aturan');
+        }
+        
+        // Show privacy policy
+        function showPrivacy() {
+            alert('Kebijakan Privasi:\n\n1. Data pribadi Anda akan dijaga kerahasiaannya\n2. Informasi hanya digunakan untuk keperluan komunitas\n3. Kami tidak akan membagikan data ke pihak ketiga\n4. Anda berhak meminta penghapusan data kapan saja\n5. Cookies digunakan untuk meningkatkan pengalaman pengguna');
+        }
+        
+        // Real-time form validation
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputs = document.querySelectorAll('.form-input, .form-select, .form-textarea');
+            
+            inputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    validateField(this);
+                });
+                
+                input.addEventListener('input', function() {
+                    if (this.classList.contains('error')) {
+                        validateField(this);
+                    }
+                });
+            });
+        });
+        
+        function validateField(field) {
+            const value = field.value.trim();
+            let isValid = true;
+            let errorMessage = '';
+            
+            // Remove previous error styling
+            field.classList.remove('error');
+            const existingError = field.parentNode.querySelector('.error-message');
+            if (existingError) {
+                existingError.remove();
+            }
+            
+            // Validate required fields
+            if (field.hasAttribute('required') && !value) {
+                isValid = false;
+                errorMessage = 'Field ini wajib diisi';
+            }
+            
+            // Validate email
+            if (field.type === 'email' && value) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(value)) {
+                    isValid = false;
+                    errorMessage = 'Format email tidak valid';
+                }
+            }
+            
+            // Validate phone
+            if (field.type === 'tel' && value) {
+                const phoneRegex = /^[\d\s\-\+\(\)]+$/;
+                if (!phoneRegex.test(value)) {
+                    isValid = false;
+                    errorMessage = 'Format nomor telepon tidak valid';
+                }
+            }
+            
+            // Show error if invalid
+            if (!isValid) {
+                field.classList.add('error');
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'error-message';
+                errorDiv.style.color = '#dc3545';
+                errorDiv.style.fontSize = '0.8rem';
+                errorDiv.style.marginTop = '0.25rem';
+                errorDiv.textContent = errorMessage;
+                field.parentNode.appendChild(errorDiv);
+            }
+            
+            return isValid;
+        }
+        
+        // Add error styling to CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            .form-input.error,
+            .form-select.error,
+            .form-textarea.error {
+                border-color: #dc3545 !important;
+                box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1) !important;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

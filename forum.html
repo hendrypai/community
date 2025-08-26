@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum Diskusi - Komunitas Digital</title>
+    <meta name="description" content="Forum diskusi komunitas untuk berbagi pengetahuan dan berinteraksi dengan sesama anggota">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>">
+    <style>
+        .forum-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+            margin-top: 80px;
+        }
+        
+        .search-container {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        .search-input:focus {
+            border-color: #667eea;
+        }
+        
+        .search-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 100;
+            display: none;
+        }
+        
+        .search-result-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .search-result-item a {
+            text-decoration: none;
+            color: #333;
+            display: block;
+        }
+        
+        .search-result-item:hover {
+            background: #f8f9fa;
+        }
+        
+        .result-type {
+            background: #667eea;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+        }
+        
+        .forum-categories {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .forum-category {
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .forum-category.active,
+        .forum-category:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .discussions-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .discussion-item {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .discussion-item:hover {
+            transform: translateY(-2px);
+        }
+        
+        .discussion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .discussion-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .discussion-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        .discussion-preview {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .discussion-stats {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .discussion-category-tag {
+            background: #f8f9fa;
+            color: #667eea;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .new-discussion-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .new-discussion-btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+        
+        .filter-sort {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .sort-options select {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 3rem;
+        }
+        
+        .pagination button {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .pagination button:hover,
+        .pagination button.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header dan Navigation -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">🌐 Komunitas Digital</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="about.html">Tentang Kami</a></li>
+                <li><a href="forum.html">Forum</a></li>
+                <li><a href="events.html">Acara</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="gallery.html">Galeri</a></li>
+                <li><a href="membership.html">Keanggotaan</a></li>
+                <li><a href="resources.html">Sumber Daya</a></li>
+                <li><a href="contact.html">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Forum Header -->
+    <section class="forum-header">
+        <div class="container text-center">
+            <h1>💬 Forum Diskusi</h1>
+            <p>Tempat berbagi pengetahuan dan berinteraksi dengan sesama anggota komunitas</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <section class="section">
+            <div class="container">
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Cari diskusi, topik, atau kata kunci...">
+                    <button class="search-btn">🔍</button>
+                    <div class="search-results"></div>
+                </div>
+
+                <!-- Forum Categories -->
+                <div class="forum-categories">
+                    <div class="forum-category active" data-category="all">📋 Semua</div>
+                    <div class="forum-category" data-category="teknologi">💻 Teknologi</div>
+                    <div class="forum-category" data-category="karir">💼 Karir</div>
+                    <div class="forum-category" data-category="tutorial">📚 Tutorial</div>
+                    <div class="forum-category" data-category="diskusi-umum">💬 Diskusi Umum</div>
+                    <div class="forum-category" data-category="bantuan">🆘 Bantuan</div>
+                    <div class="forum-category" data-category="pengumuman">📢 Pengumuman</div>
+                </div>
+
+                <!-- Filter dan Sort -->
+                <div class="filter-sort">
+                    <div class="forum-stats">
+                        <span><strong>3,547</strong> diskusi aktif</span>
+                    </div>
+                    <div class="sort-options">
+                        <select id="sortSelect">
+                            <option value="latest">Terbaru</option>
+                            <option value="popular">Terpopuler</option>
+                            <option value="most-replies">Paling Banyak Balasan</option>
+                            <option value="oldest">Terlama</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Discussions List -->
+                <div class="discussions-grid">
+                    <!-- Pinned Discussion -->
+                    <div class="discussion-item" data-category="pengumuman" style="border-left: 4px solid #ffd700;">
+                        <div class="discussion-header">
+                            <div>
+                                <div class="discussion-title">📌 Selamat Datang di Forum Komunitas Digital!</div>
+                                <div class="discussion-category-tag">Pengumuman</div>
+                            </div>
+                            <span style="background: #ffd700; color: #333; padding: 4px 8px; border-radius: 10px; font-size: 0.8rem; font-weight: bold;">PINNED</span>
+                        </div>
+                        <div class="discussion-meta">
+                            <span>👤 Admin</span>
+                            <span>📅 1 Januari 2024</span>
+                            <span>👁️ 1,250 views</span>
+                        </div>
+                        <div class="discussion-preview">
+                            Selamat datang di forum komunitas digital! Silakan baca aturan dan panduan sebelum memulai diskusi. Mari kita ciptakan lingkungan yang positif dan saling mendukung...
+                        </div>
+                        <div class="discussion-stats">
+                            <span>💬 45 balasan</span>
+                            <span>❤️ 128 likes</span>
+                            <span>🕐 Terakhir dibalas 2 jam lalu</span>
+                        </div>
+                    </div>
+
+                    <!-- Regular Discussions -->
+                    <div class="discussion-item" data-category="teknologi">
+                        <div class="discussion-header">
+                            <div>
+                                <div class="discussion-title">Tips Memulai Karir sebagai Web Developer</div>
+                                <div class="discussion-category-tag">Teknologi</div>
+                            </div>
+                        </div>
+                        <div class="discussion-meta">
+                            <span>👤 Sarah_Dev</span>
+                            <span>📅 15 Januari 2024</span>
+                            <span>👁️ 342 views</span>
+                        </div>
+                        <div class="discussion-preview">
+                            Halo teman-teman! Saya ingin berbagi pengalaman tentang bagaimana memulai karir sebagai web developer. Dari belajar bahasa pemrograman hingga mencari pekerjaan pertama...
+                        </div>
+                        <div class="discussion-stats">
+                            <span>💬 23 balasan</span>
+                            <span>❤️ 67 likes</span>
+                            <span>🕐 Terakhir dibalas 1 jam lalu</span>
+                        </div>
+                    </div>
+
+                    <div class="discussion-item" data-category="tutorial">
+                        <div class="discussion-header">
+                            <div>
+                                <div class="discussion-title">Tutorial: Membuat Website Responsif dengan CSS Grid</div>
+                                <div class="discussion-category-tag">Tutorial</div>
+                            </div>
+                        </div>
+                        <div class="discussion-meta">
+                            <span>👤 CodeMaster</span>
+                            <span>📅 14 Januari 2024</span>
+                            <span>👁️ 589 views</span>
+                        </div>
+                        <div class="discussion-preview">
+                            Dalam tutorial ini, saya akan menjelaskan step-by-step cara membuat layout website yang responsif menggunakan CSS Grid. Cocok untuk pemula yang ingin belajar...
+                        </div>
+                        <div class="discussion-stats">
+                            <span>💬 18 balasan</span>
+                            <span>❤️ 94 likes</span>
+                            <span>🕐 Terakhir dibalas 3 jam lalu</span>
+                        </div>
+                    </div>
+
+                    <div class="discussion-item" data-category="karir">
+                        <div class="discussion-header">
+                            <div>
+                                <div class="discussion-title">Pengalaman Interview di Startup Tech Indonesia</div>
+                                <div class="discussion-category-tag">Karir</div>
+                            </div>
+                        </div>
+                        <div class="discussion-meta">
+                            <span>👤 TechHunter</span>
+                            <span>📅 13 Januari 2024</span>
+                            <span>👁️ 456 views</span>
+                        </div>
+                        <div class="discussion-preview">
+                            Mau share pengalaman interview di beberapa startup tech di Indonesia. Mulai dari persiapan, jenis pertanyaan yang ditanyakan, hingga tips sukses...
+                        </div>
+                        <div class="discussion-stats">
+                            <span>💬 31 balasan</span>
+                            <span>❤️ 78 likes</span>
+                            <span>🕐 Terakhir dibalas 5 jam lalu</span>
+                        </div>
+                    </div>
+
+                    <div class="discussion-item" data-category="bantuan">
+                        <div class="discussion-header">
+                            <div>
+                                <div class="discussion-title">Butuh Bantuan: Error saat Deploy ke Vercel</div>
+                                <div class="discussion-category-tag">Bantuan</div>
+                            </div>
+                        </div>
+                        <div class="discussion-meta">
+                            <span>👤 NewbieCoder</span>
+                            <span>📅 13 Januari 2024</span>
+                            <span>👁️ 234 views</span>
+                        </div>
+                        <div class="discussion-preview">
+                            Halo, saya mengalami error saat mencoba deploy aplikasi React ke Vercel. Error messagenya "Build failed with exit code 1". Ada yang bisa bantu troubleshoot?
+                        </div>
+                        <div class="discussion-stats">
+                            <span>💬 12 balasan</span>
+                            <span>❤️ 15 likes</span>
+                            <span>🕐 Terakhir dibalas 1 hari lalu</span>
+                        </div>
+                    </div>
+
+                    <div class="discussion-item" data-category="diskusi-umum">
+                        <div class="discussion-header">
+                            <div>
+                                <div class="discussion-title">Tren Teknologi 2024: AI dan Machine Learning</div>
+                                <div class="discussion-category-tag">Diskusi Umum</div>
+                            </div>
+                        </div>
+                        <div class="discussion-meta">
+                            <span>👤 AIEnthusiast</span>
+                            <span>📅 12 Januari 2024</span>
+                            <span>👁️ 678 views</span>
+                        </div>
+                        <div class="discussion-preview">
+                            Bagaimana pendapat kalian tentang perkembangan AI dan Machine Learning di tahun 2024? Teknologi mana yang menurut kalian akan paling berpengaruh?
+                        </div>
+                        <div class="discussion-stats">
+                            <span>💬 42 balasan</span>
+                            <span>❤️ 156 likes</span>
+                            <span>🕐 Terakhir dibalas 2 hari lalu</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination">
+                    <button>« Sebelumnya</button>
+                    <button class="active">1</button>
+                    <button>2</button>
+                    <button>3</button>
+                    <button>4</button>
+                    <button>5</button>
+                    <button>Selanjutnya »</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- New Discussion Button -->
+    <button class="new-discussion-btn" onclick="alert('Fitur membuat diskusi baru akan segera tersedia!')">
+        ✏️ Buat Diskusi Baru
+    </button>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Komunitas Digital</h3>
+                    <p>Membangun koneksi dan berbagi pengetahuan dalam dunia digital.</p>
+                    <div style="margin-top: 1rem;">
+                        <a href="#" style="margin-right: 1rem;">📘 Facebook</a>
+                        <a href="#" style="margin-right: 1rem;">🐦 Twitter</a>
+                        <a href="#">📷 Instagram</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Navigasi</h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <a href="about.html">Tentang Kami</a>
+                        <a href="forum.html">Forum</a>
+                        <a href="events.html">Acara</a>
+                        <a href="blog.html">Blog</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Bantuan</h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <a href="contact.html">Kontak</a>
+                        <a href="resources.html">Sumber Daya</a>
+                        <a href="membership.html">Keanggotaan</a>
+                        <a href="#">FAQ</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <p>📧 info@komunitasdigital.com</p>
+                    <p>📱 +62 812-3456-7890</p>
+                    <p>📍 Jakarta, Indonesia</p>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid #555; padding-top: 2rem; margin-top: 2rem; text-align: center;">
+                <p>&copy; 2024 Komunitas Digital. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

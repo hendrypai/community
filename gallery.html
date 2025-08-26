@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri Komunitas - Komunitas Digital</title>
+    <meta name="description" content="Lihat foto dan video kegiatan menarik dari Komunitas Digital">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>">
+    <style>
+        .gallery-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+            margin-top: 80px;
+            text-align: center;
+        }
+        
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .gallery-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .gallery-image {
+            height: 250px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gallery-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.3);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-image::before {
+            opacity: 1;
+        }
+        
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255,255,255,0.9);
+            color: #667eea;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-item:hover .play-button {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        
+        .gallery-content {
+            padding: 1.5rem;
+        }
+        
+        .gallery-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .gallery-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .gallery-category {
+            background: #f8f9fa;
+            color: #667eea;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .gallery-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .gallery-stats {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .featured-gallery {
+            margin-bottom: 4rem;
+        }
+        
+        .featured-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            margin-bottom: 2rem;
+        }
+        
+        .featured-image {
+            height: 400px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            color: white;
+        }
+        
+        .featured-content {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .featured-content .gallery-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .featured-content .gallery-description {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .view-gallery-btn {
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .view-gallery-btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+        
+        .video-gallery {
+            margin-bottom: 4rem;
+        }
+        
+        .video-item {
+            position: relative;
+        }
+        
+        .video-item .gallery-image {
+            background: linear-gradient(45deg, #ff6b6b 0%, #ee5a24 100%);
+        }
+        
+        .photo-gallery {
+            margin-bottom: 4rem;
+        }
+        
+        .photo-item .gallery-image {
+            background: linear-gradient(45deg, #2ecc71 0%, #27ae60 100%);
+        }
+        
+        .event-gallery {
+            margin-bottom: 4rem;
+        }
+        
+        .event-item .gallery-image {
+            background: linear-gradient(45deg, #f39c12 0%, #e67e22 100%);
+        }
+        
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .lightbox.active {
+            display: flex;
+        }
+        
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .lightbox-image {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            color: white;
+        }
+        
+        .lightbox-info {
+            padding: 2rem;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.9);
+            color: #333;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .gallery-navigation {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+        
+        .nav-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+        
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .upload-section {
+            background: white;
+            border-radius: 15px;
+            padding: 3rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-top: 4rem;
+        }
+        
+        .upload-area {
+            border: 3px dashed #667eea;
+            border-radius: 15px;
+            padding: 3rem;
+            margin: 2rem 0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .upload-area:hover {
+            background: #f8f9ff;
+            border-color: #5a67d8;
+        }
+        
+        .upload-area.dragover {
+            background: #e8f2ff;
+            border-color: #667eea;
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .featured-item {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-image {
+                height: 250px;
+            }
+            
+            .featured-content {
+                padding: 2rem;
+            }
+            
+            .gallery-filters {
+                justify-content: center;
+            }
+            
+            .lightbox-content {
+                max-width: 95%;
+                max-height: 95%;
+            }
+            
+            .lightbox-image {
+                height: 300px;
+                font-size: 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header dan Navigation -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">🌐 Komunitas Digital</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="about.html">Tentang Kami</a></li>
+                <li><a href="forum.html">Forum</a></li>
+                <li><a href="events.html">Acara</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="gallery.html">Galeri</a></li>
+                <li><a href="membership.html">Keanggotaan</a></li>
+                <li><a href="resources.html">Sumber Daya</a></li>
+                <li><a href="contact.html">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Gallery Header -->
+    <section class="gallery-header">
+        <div class="container">
+            <h1>📸 Galeri Komunitas</h1>
+            <p>Dokumentasi kegiatan dan momen berharga dari Komunitas Digital</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <section class="section">
+            <div class="container">
+                <!-- Gallery Filters -->
+                <div class="gallery-filters">
+                    <button class="filter-btn active" data-filter="all">🖼️ Semua</button>
+                    <button class="filter-btn" data-filter="photos">📷 Foto</button>
+                    <button class="filter-btn" data-filter="videos">🎥 Video</button>
+                    <button class="filter-btn" data-filter="events">🎉 Acara</button>
+                    <button class="filter-btn" data-filter="workshops">🛠️ Workshop</button>
+                    <button class="filter-btn" data-filter="meetups">🤝 Meetup</button>
+                </div>
+
+                <!-- Featured Gallery -->
+                <div class="featured-gallery">
+                    <h2 class="section-title">⭐ Galeri Unggulan</h2>
+                    <div class="featured-item" data-category="events">
+                        <div class="featured-image">🎉</div>
+                        <div class="featured-content">
+                            <div class="gallery-meta">
+                                <span class="gallery-category">Acara</span>
+                                <span>📅 15 Februari 2024</span>
+                            </div>
+                            <h3 class="gallery-title">Workshop React & Next.js 2024</h3>
+                            <p class="gallery-description">
+                                Dokumentasi lengkap workshop React & Next.js yang dihadiri 50+ peserta. Workshop intensif selama 3 hari dengan materi dari basic hingga advanced, termasuk hands-on project dan networking session.
+                            </p>
+                            <div class="gallery-stats">
+                                <span>📷 45 foto</span>
+                                <span>🎥 8 video</span>
+                                <span>👥 50 peserta</span>
+                            </div>
+                            <a href="#" class="view-gallery-btn">Lihat Galeri Lengkap</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Gallery -->
+                <div class="video-gallery">
+                    <h2 class="section-title">🎥 Video Kegiatan</h2>
+                    <div class="gallery-grid">
+                        <div class="gallery-item video-item" data-category="videos workshops">
+                            <div class="gallery-image">
+                                🎥
+                                <div class="play-button">▶️</div>
+                            </div>
+                            <div class="gallery-content">
+                                <h3 class="gallery-title">Highlight Workshop React</h3>
+                                <div class="gallery-meta">
+                                    <span class="gallery-category">Video</span>
+                                    <span>📅 15 Feb 2024</span>
+                                </div>
+                                <p class="gallery-description">
+                                    Video highlight dari workshop React & Next.js, menampilkan momen-momen terbaik dan testimoni peserta.
+                                </p>
+                                <div class="gallery-stats">
+                                    <span>⏱️ 5:30</span>
+                                    <span>👁️ 1,234 views</span>
+                                    <span>❤️ 89 likes</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item video-item" data-category="videos meetups">
+                            <div class="gallery-image">
+                                🎬
+                                <div class="play-button">▶️</div>
+                            </div>
+                            <div class="gallery-content">
+                                <h3 class="gallery-title">Tech Meetup January 2024</h3>
+                                <div class="gallery-meta">
+                                    <span class="gallery-category">Video</span>
+                                    <span>📅 28 Jan 2024</span>
+                                </div>
+                                <p class="gallery-description">
+                                    Rekaman lengkap tech meetup bulanan dengan presentasi tentang AI dan Machine Learning.
+                                </p>
+                                <div class="gallery-stats">
+                                    <span>⏱️ 45:20</span>
+                                    <span>👁️ 856 views</span>
+                                    <span>❤️ 67 likes</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item video-item" data-category="videos events">
+                            <div class="gallery-image">
+                                🎭
+                                <div class="play-button">▶️</div>
+                            </div>
+                            <div class="gallery-content">
+                                <h3 class="gallery-title">Behind The Scenes: Community Event</h3>
+                                <div class="gallery-meta">
+                                    <span class="gallery-category">Video</span>
+                                    <span>📅 20 Jan 2024</span>
+                                </div>
+                                <p class="gallery-description">
+                                    Behind the scenes persiapan dan pelaksanaan acara komunitas tahunan.
+                                </p>
+                                <div class="gallery-stats">
+                                    <span>⏱️ 8:15</span>
+                                    <span>👁️ 642 views</span>
+                                    <span>❤️ 45 likes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Photo Gallery -->
+                <div class="photo-gallery">
+                    <h2 class="section-title">📷 Foto Kegiatan</h2>
+                    <div class="gallery-grid">
+                        <div class="gallery-item photo-item" data-category="photos workshops">
+                            <div class="gallery-image">📚</div>
+                            <div class="gallery-content">
+                                <h3 class="gallery-title">Workshop Coding Session</h3>
+                                <div class="gallery-meta">
+                                    <span class="gallery-category">Foto</span>
+                                    <span>📅 15 Feb 2024</span>
+                                </div>
+                                <p class="gallery-description">
+                                    Suasana sesi coding intensif selama workshop React & Next.js.
+                                </p>
+                                <div class="gallery-stats">
+                                    <span>📷 12 foto</span>
+                                    <span>👁️ 456 views</span>
+                                    <span>❤️ 34 likes</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item photo-item" data-category="photos events">
+                            <div class="gallery-image">🎊</div>
+                            <div class="gallery-content">
+                                <h3 class="gallery-title">Opening Ceremony</h3>
+                                <div class="gallery-meta">
+                                    <span class="gallery-category">Foto</span>
+                                    <span>📅 15 Feb 2024</span>
+                                </div>
+                                <p class="gallery-description">
+                                    Momen pembukaan workshop dengan sambutan dari founder komunitas.
+                                </p>
+                                <div class="gallery-stats">
+                                    <span>📷 8 foto</span>
+                                    <span>👁️ 523 views</span>
+                                    <span>❤️ 42 likes</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item photo-item" data-category="photos meetups">
+                            <div class="gallery-image">🤝</div>
+                            <div class="gallery-content">
+                                <h3 class="gallery-title">Networking Session</h3>
+                                <div class="gallery-meta">
+                                    <span class="gallery-category">Foto</span>
+                                    <span>📅 28 Jan 2024</span>
+                                </div>
+                                <p class="gallery-description">
+                                    Sesi networking dan diskusi informal antar anggota komunitas.
+                                </p>
+                                <div class="gallery-stats">
+                                    <span>📷 15 foto</span>
+                                    <span>👁️ 389 views</span>
+                                    <span>❤️ 28 likes</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item photo-item" data-category="photos workshops">
+                            <div class="gallery-image">💻</div>
+                            <div class="gallery-content">
+                                <h3 class="gallery-title">Hands-on Project</h3>
+                                <div class="gallery-meta">
+                                    <span class="gallery-category">Foto</span>
+                                    <span>📅 15 Feb 2024</span>
+                                </div>
+                                <p class="gallery-description">
+                                    Peserta sedang mengerjakan project akhir workshop dengan antusias.
+                                </p>
+                                <div class="gallery-stats">
+                                    <span>📷 20 foto</span>
+                                    <span>👁️ 678 views</span>
+                                    <span>❤️ 56 likes</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item photo-item" data-category="photos events">
+                            <div class="gallery-image">🏆</div>
+                            <div class="gallery-content">
+                                <h3 class="gallery-title">Certificate Ceremony</h3>
+                                <div class="gallery-meta">
+                                    <span class="gallery-category">Foto</span>
+                                    <span>📅 15 Feb 2024</span>
+                                </div>
+                                <p class="gallery-description">
+                                    Pembagian sertifikat kepada peserta yang telah menyelesaikan workshop.
+                                </p>
+                                <div class="gallery-stats">
+                                    <span>📷 25 foto</span>
+                                    <span>👁️ 789 views</span>
+                                    <span>❤️ 67 likes</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item photo-item" data-category="photos meetups">
+                            <div class="gallery-image">🍕</div>
+                            <div class="gallery-content">
+                                <h3 class="gallery-title">Community Lunch</h3>
+                                <div class="gallery-meta">
+                                    <span class="gallery-category">Foto</span>
+                                    <span>📅 28 Jan 2024</span>
+                                </div>
+                                <p class="gallery-description">
+                                    Makan siang bersama setelah sesi meetup, memperkuat ikatan komunitas.
+                                </p>
+                                <div class="gallery-stats">
+                                    <span>📷 18 foto</span>
+                                    <span>👁️ 445 views</span>
+                                    <span>❤️ 38 likes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Gallery -->
+                <div class="event-gallery">
+                    <h2 class="section-title">🎉 Galeri Acara Khusus</h2>
+                    <div class="gallery-grid">
+                        <div class="gallery-item event-item" data-category="events">
+                            <div class="gallery-image">🎂</div>
+                            <div class="gallery-content">
+                                <h3 class="gallery-title">Anniversary Komunitas ke-3</h3>
+                                <div class="gallery-meta">
+                                    <span class="gallery-category">Acara</span>
+                                    <span>📅 10 Jan 2024</span>
+                                </div>
+                                <p class="gallery-description">
+                                    Perayaan ulang tahun komunitas yang ke-3 dengan berbagai kegiatan menarik.
+                                </p>
+                                <div class="gallery-stats">
+                                    <span>📷 50 foto</span>
+                                    <span>🎥 5 video</span>
+                                    <span>👥 100 peserta</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item event-item" data-category="events">
+                            <div class="gallery-image">🎄</div>
+                            <div class="gallery-content">
+                                <h3 class="gallery-title">Year End Gathering 2023</h3>
+                                <div class="gallery-meta">
+                                    <span class="gallery-category">Acara</span>
+                                    <span>📅 20 Des 2023</span>
+                                </div>
+                                <p class="gallery-description">
+                                    Acara penutup tahun 2023 dengan games, door prize, dan refleksi bersama.
+                                </p>
+                                <div class="gallery-stats">
+                                    <span>📷 35 foto</span>
+                                    <span>🎥 3 video</span>
+                                    <span>👥 75 peserta</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item event-item" data-category="events">
+                            <div class="gallery-image">🏅</div>
+                            <div class="gallery-content">
+                                <h3 class="gallery-title">Hackathon 2023</h3>
+                                <div class="gallery-meta">
+                                    <span class="gallery-category">Acara</span>
+                                    <span>📅 15 Nov 2023</span>
+                                </div>
+                                <p class="gallery-description">
+                                    Kompetisi hackathon 48 jam dengan tema "Tech for Good" dan hadiah menarik.
+                                </p>
+                                <div class="gallery-stats">
+                                    <span>📷 40 foto</span>
+                                    <span>🎥 6 video</span>
+                                    <span>👥 60 peserta</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Navigation -->
+                <div class="gallery-navigation">
+                    <button class="nav-btn" onclick="loadMore()">Muat Lebih Banyak</button>
+                    <button class="nav-btn" onclick="goToTop()">Kembali ke Atas</button>
+                </div>
+
+                <!-- Upload Section -->
+                <div class="upload-section">
+                    <h2>📤 Bagikan Momen Anda</h2>
+                    <p>Punya foto atau video kegiatan komunitas? Bagikan dengan kami!</p>
+                    
+                    <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📁</div>
+                        <h3>Klik atau drag & drop file di sini</h3>
+                        <p>Format yang didukung: JPG, PNG, MP4, MOV (Max 10MB)</p>
+                        <input type="file" id="fileInput" multiple accept="image/*,video/*" style="display: none;">
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem;">
+                        <div>
+                            <label for="uploadTitle" style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Judul</label>
+                            <input type="text" id="uploadTitle" placeholder="Judul foto/video" style="width: 100%; padding: 10px; border: 2px solid #e1e5e9; border-radius: 10px;">
+                        </div>
+                        <div>
+                            <label for="uploadCategory" style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Kategori</label>
+                            <select id="uploadCategory" style="width: 100%; padding: 10px; border: 2px solid #e1e5e9; border-radius: 10px;">
+                                <option value="photos">Foto</option>
+                                <option value="videos">Video</option>
+                                <option value="events">Acara</option>
+                                <option value="workshops">Workshop</option>
+                                <option value="meetups">Meetup</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 1rem;">
+                        <label for="uploadDescription" style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Deskripsi</label>
+                        <textarea id="uploadDescription" placeholder="Ceritakan tentang foto/video ini..." style="width: 100%; padding: 10px; border: 2px solid #e1e5e9; border-radius: 10px; min-height: 100px; resize: vertical;"></textarea>
+                    </div>
+                    
+                    <button class="btn" style="margin-top: 2rem; background: #667eea; color: white; padding: 15px 30px; border: none; border-radius: 25px; font-weight: bold; cursor: pointer;" onclick="uploadFiles()">Upload & Bagikan</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" onclick="closeLightbox()">×</button>
+            <div class="lightbox-image" id="lightboxImage">🖼️</div>
+            <div class="lightbox-info">
+                <h3 id="lightboxTitle">Judul Gambar</h3>
+                <p id="lightboxDescription">Deskripsi gambar akan ditampilkan di sini.</p>
+                <div id="lightboxMeta" style="color: #666; font-size: 0.9rem;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Komunitas Digital</h3>
+                    <p>Membangun koneksi dan berbagi pengetahuan dalam dunia digital.</p>
+                    <div style="margin-top: 1rem;">
+                        <a href="#" style="margin-right: 1rem;">📘 Facebook</a>
+                        <a href="#" style="margin-right: 1rem;">🐦 Twitter</a>
+                        <a href="#">📷 Instagram</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Navigasi</h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <a href="about.html">Tentang Kami</a>
+                        <a href="forum.html">Forum</a>
+                        <a href="events.html">Acara</a>
+                        <a href="blog.html">Blog</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Bantuan</h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <a href="contact.html">Kontak</a>
+                        <a href="resources.html">Sumber Daya</a>
+                        <a href="membership.html">Keanggotaan</a>
+                        <a href="#">FAQ</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <p>📧 info@komunitasdigital.com</p>
+                    <p>📱 +62 812-3456-7890</p>
+                    <p>📍 Jakarta, Indonesia</p>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid #555; padding-top: 2rem; margin-top: 2rem; text-align: center;">
+                <p>&copy; 2024 Komunitas Digital. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Gallery filter functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item, .featured-item');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    // Add active class to clicked button
+                    btn.classList.add('active');
+                    
+                    const filter = btn.dataset.filter;
+                    
+                    // Filter gallery items
+                    galleryItems.forEach(item => {
+                        const categories = item.dataset.category;
+                        if (filter === 'all' || categories.includes(filter)) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Gallery item click to open lightbox
+            const galleryItemsClickable = document.querySelectorAll('.gallery-item');
+            galleryItemsClickable.forEach(item => {
+                item.addEventListener('click', () => {
+                    const title = item.querySelector('.gallery-title').textContent;
+                    const description = item.querySelector('.gallery-description').textContent;
+                    const meta = item.querySelector('.gallery-meta').innerHTML;
+                    
+                    openLightbox(title, description, meta);
+                });
+            });
+            
+            // Upload area drag and drop
+            const uploadArea = document.querySelector('.upload-area');
+            const fileInput = document.getElementById('fileInput');
+            
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            });
+            
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('dragover');
+            });
+            
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                handleFiles(files);
+            });
+            
+            fileInput.addEventListener('change', (e) => {
+                handleFiles(e.target.files);
+            });
+        });
+        
+        function openLightbox(title, description, meta) {
+            document.getElementById('lightboxTitle').textContent = title;
+            document.getElementById('lightboxDescription').textContent = description;
+            document.getElementById('lightboxMeta').innerHTML = meta;
+            document.getElementById('lightbox').classList.add('active');
+        }
+        
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+        
+        function handleFiles(files) {
+            console.log('Files selected:', files.length);
+            // Here you would typically upload the files to a server
+            alert(`${files.length} file(s) dipilih. Siap untuk diupload!`);
+        }
+        
+        function uploadFiles() {
+            const title = document.getElementById('uploadTitle').value;
+            const category = document.getElementById('uploadCategory').value;
+            const description = document.getElementById('uploadDescription').value;
+            const files = document.getElementById('fileInput').files;
+            
+            if (!title || !description || files.length === 0) {
+                alert('Mohon lengkapi semua field dan pilih file untuk diupload.');
+                return;
+            }
+            
+            // Here you would typically send the data to a server
+            alert('File berhasil diupload! Terima kasih telah berbagi momen dengan komunitas.');
+            
+            // Reset form
+            document.getElementById('uploadTitle').value = '';
+            document.getElementById('uploadDescription').value = '';
+            document.getElementById('fileInput').value = '';
+        }
+        
+        function loadMore() {
+            alert('Fitur "Muat Lebih Banyak" akan segera tersedia!');
+        }
+        
+        function goToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Close lightbox when clicking outside
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target.id === 'lightbox') {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>

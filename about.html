@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - Komunitas Digital</title>
+    <meta name="description" content="Pelajari lebih lanjut tentang Komunitas Digital, visi misi kami, dan tim yang berdedikasi">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>">
+    <style>
+        .about-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+            margin-top: 80px;
+            text-align: center;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: #667eea;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background: inherit;
+            width: 50%;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background: white;
+            border: 4px solid #667eea;
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+        
+        .timeline-content {
+            padding: 20px 30px;
+            background: white;
+            position: relative;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .team-member {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+        
+        .member-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+        
+        .member-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .member-role {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .member-bio {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .member-social {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .member-social a {
+            color: #667eea;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .member-social a:hover {
+            color: #764ba2;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .value-item {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .value-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .value-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .achievements {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .achievement-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .achievement-item:last-child {
+            border-bottom: none;
+        }
+        
+        .achievement-icon {
+            font-size: 2rem;
+            width: 60px;
+            text-align: center;
+        }
+        
+        .achievement-content h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .achievement-content p {
+            color: #666;
+            margin: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::after {
+                left: 21px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header dan Navigation -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">🌐 Komunitas Digital</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="about.html">Tentang Kami</a></li>
+                <li><a href="forum.html">Forum</a></li>
+                <li><a href="events.html">Acara</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="gallery.html">Galeri</a></li>
+                <li><a href="membership.html">Keanggotaan</a></li>
+                <li><a href="resources.html">Sumber Daya</a></li>
+                <li><a href="contact.html">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- About Header -->
+    <section class="about-header">
+        <div class="container">
+            <h1>🏢 Tentang Komunitas Digital</h1>
+            <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto;">Membangun ekosistem digital yang inklusif dan berkelanjutan untuk semua</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Visi dan Misi -->
+        <section class="section">
+            <div class="container">
+                <div class="features">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Visi Kami</h3>
+                        <p>Menjadi komunitas digital terdepan di Indonesia yang menghubungkan, menginspirasi, dan memberdayakan individu untuk berkembang dalam era digital.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🚀</div>
+                        <h3>Misi Kami</h3>
+                        <p>Menyediakan platform kolaboratif untuk berbagi pengetahuan, memfasilitasi pembelajaran berkelanjutan, dan menciptakan peluang networking yang bermakna.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💡</div>
+                        <h3>Tujuan Kami</h3>
+                        <p>Membangun ekosistem yang mendukung inovasi, kreativitas, dan pertumbuhan profesional setiap anggota komunitas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cerita Kami -->
+        <section class="section" style="background: white;">
+            <div class="container">
+                <h2 class="section-title">📖 Cerita Kami</h2>
+                <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                    <p style="font-size: 1.1rem; line-height: 1.8; color: #555; margin-bottom: 2rem;">
+                        Komunitas Digital lahir dari visi sederhana: menciptakan ruang di mana setiap orang dapat belajar, berbagi, dan tumbuh bersama dalam dunia teknologi. Dimulai pada tahun 2020 oleh sekelompok profesional teknologi yang percaya bahwa pengetahuan harus dapat diakses oleh semua orang.
+                    </p>
+                    <p style="font-size: 1.1rem; line-height: 1.8; color: #555;">
+                        Hari ini, kami telah berkembang menjadi komunitas dengan lebih dari 1,250 anggota aktif dari berbagai latar belakang, mulai dari mahasiswa hingga profesional berpengalaman. Bersama-sama, kami terus membangun masa depan digital Indonesia.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Perjalanan -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">🗓️ Perjalanan Kami</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h3>Januari 2020</h3>
+                            <h4>🌱 Awal Mula</h4>
+                            <p>Komunitas Digital didirikan dengan 25 anggota pertama. Forum online pertama diluncurkan dengan fokus pada diskusi teknologi web.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h3>Juni 2020</h3>
+                            <h4>📈 Pertumbuhan Pesat</h4>
+                            <p>Mencapai 200 anggota dan mengadakan webinar pertama tentang "Future of Web Development" dengan 150 peserta.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h3>Desember 2020</h3>
+                            <h4>🏆 Pencapaian Pertama</h4>
+                            <p>Meraih penghargaan "Best Tech Community" dari TechInAsia dan mencapai 500 anggota aktif.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h3>Mei 2022</h3>
+                            <h4>🌐 Ekspansi Platform</h4>
+                            <p>Meluncurkan platform pembelajaran online dan program mentorship untuk anggota komunitas.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h3>Januari 2024</h3>
+                            <h4>🎉 Milestone Baru</h4>
+                            <p>Mencapai 1,250+ anggota aktif dan meluncurkan website komunitas yang baru dengan fitur-fitur canggih.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nilai-Nilai Kami -->
+        <section class="section" style="background: white;">
+            <div class="container">
+                <h2 class="section-title">⭐ Nilai-Nilai Kami</h2>
+                <div class="values-grid">
+                    <div class="value-item">
+                        <div class="value-icon">🤝</div>
+                        <div class="value-title">Kolaborasi</div>
+                        <p>Kami percaya bahwa kekuatan sejati terletak pada kolaborasi dan saling mendukung antar anggota komunitas.</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-icon">📚</div>
+                        <div class="value-title">Pembelajaran</div>
+                        <p>Komitmen untuk terus belajar dan berbagi pengetahuan adalah fondasi dari semua yang kami lakukan.</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-icon">🌟</div>
+                        <div class="value-title">Inovasi</div>
+                        <p>Kami mendorong kreativitas dan inovasi dalam setiap aspek teknologi dan pengembangan diri.</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-icon">🌍</div>
+                        <div class="value-title">Inklusivitas</div>
+                        <p>Komunitas yang terbuka dan ramah untuk semua orang, tanpa memandang latar belakang atau tingkat keahlian.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tim Kami -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">👥 Tim Kami</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-avatar">👨‍💻</div>
+                        <div class="member-name">Ahmad Rizki</div>
+                        <div class="member-role">Founder & CEO</div>
+                        <div class="member-bio">Passionate tech entrepreneur dengan 10+ tahun pengalaman di industri teknologi. Memimpin visi strategis komunitas.</div>
+                        <div class="member-social">
+                            <a href="#">🔗 LinkedIn</a>
+                            <a href="#">🐦 Twitter</a>
+                            <a href="#">📧 Email</a>
+                        </div>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="member-avatar">👩‍💼</div>
+                        <div class="member-name">Sarah Putri</div>
+                        <div class="member-role">Community Manager</div>
+                        <div class="member-bio">Expert dalam community building dan engagement. Memastikan setiap anggota merasa dihargai dan terlibat aktif.</div>
+                        <div class="member-social">
+                            <a href="#">🔗 LinkedIn</a>
+                            <a href="#">📷 Instagram</a>
+                            <a href="#">📧 Email</a>
+                        </div>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="member-avatar">👨‍🎓</div>
+                        <div class="member-name">Budi Santoso</div>
+                        <div class="member-role">Technical Lead</div>
+                        <div class="member-bio">Senior developer dengan expertise di full-stack development. Memimpin pengembangan platform dan infrastruktur teknis.</div>
+                        <div class="member-social">
+                            <a href="#">🔗 LinkedIn</a>
+                            <a href="#">💻 GitHub</a>
+                            <a href="#">📧 Email</a>
+                        </div>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="member-avatar">👩‍🎨</div>
+                        <div class="member-name">Maya Sari</div>
+                        <div class="member-role">Content & Design Lead</div>
+                        <div class="member-bio">Creative professional yang bertanggung jawab atas konten berkualitas dan pengalaman visual yang menarik.</div>
+                        <div class="member-social">
+                            <a href="#">🔗 LinkedIn</a>
+                            <a href="#">🎨 Behance</a>
+                            <a href="#">📧 Email</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pencapaian -->
+        <section class="section" style="background: white;">
+            <div class="container">
+                <h2 class="section-title">🏆 Pencapaian Kami</h2>
+                <div class="achievements">
+                    <div class="achievement-item">
+                        <div class="achievement-icon">🥇</div>
+                        <div class="achievement-content">
+                            <h4>Best Tech Community 2020</h4>
+                            <p>Penghargaan dari TechInAsia untuk kontribusi terbaik dalam membangun ekosistem teknologi Indonesia</p>
+                        </div>
+                    </div>
+                    
+                    <div class="achievement-item">
+                        <div class="achievement-icon">🌟</div>
+                        <div class="achievement-content">
+                            <h4>1,250+ Anggota Aktif</h4>
+                            <p>Komunitas yang terus berkembang dengan anggota dari seluruh Indonesia</p>
+                        </div>
+                    </div>
+                    
+                    <div class="achievement-item">
+                        <div class="achievement-icon">📚</div>
+                        <div class="achievement-content">
+                            <h4>500+ Sumber Daya Edukasi</h4>
+                            <p>Koleksi artikel, tutorial, dan materi pembelajaran yang komprehensif</p>
+                        </div>
+                    </div>
+                    
+                    <div class="achievement-item">
+                        <div class="achievement-icon">🎯</div>
+                        <div class="achievement-content">
+                            <h4>150+ Acara Terselenggara</h4>
+                            <p>Workshop, seminar, dan meetup yang telah membantu ribuan peserta</p>
+                        </div>
+                    </div>
+                    
+                    <div class="achievement-item">
+                        <div class="achievement-icon">🤝</div>
+                        <div class="achievement-content">
+                            <h4>Partnership dengan 25+ Perusahaan</h4>
+                            <p>Kerjasama strategis dengan perusahaan teknologi terkemuka di Indonesia</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+            <div class="container text-center">
+                <h2 class="section-title" style="color: white;">Bergabunglah dengan Perjalanan Kami</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">Jadilah bagian dari komunitas yang terus berkembang dan berkontribusi dalam membangun masa depan digital Indonesia.</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="membership.html" class="btn">Bergabung Sekarang</a>
+                    <a href="contact.html" class="btn" style="background: transparent; border: 2px solid #ffd700; color: #ffd700;">Hubungi Kami</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Komunitas Digital</h3>
+                    <p>Membangun koneksi dan berbagi pengetahuan dalam dunia digital.</p>
+                    <div style="margin-top: 1rem;">
+                        <a href="#" style="margin-right: 1rem;">📘 Facebook</a>
+                        <a href="#" style="margin-right: 1rem;">🐦 Twitter</a>
+                        <a href="#">📷 Instagram</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Navigasi</h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <a href="about.html">Tentang Kami</a>
+                        <a href="forum.html">Forum</a>
+                        <a href="events.html">Acara</a>
+                        <a href="blog.html">Blog</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Bantuan</h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <a href="contact.html">Kontak</a>
+                        <a href="resources.html">Sumber Daya</a>
+                        <a href="membership.html">Keanggotaan</a>
+                        <a href="#">FAQ</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <p>📧 info@komunitasdigital.com</p>
+                    <p>📱 +62 812-3456-7890</p>
+                    <p>📍 Jakarta, Indonesia</p>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid #555; padding-top: 2rem; margin-top: 2rem; text-align: center;">
+                <p>&copy; 2024 Komunitas Digital. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
